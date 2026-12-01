@@ -1,44 +1,24 @@
 # Kavram Gezgini
 
-Wikipedia'nın ücretsiz ve anahtarsız API'siyle çalışan bir keşif sitesi. Keşif ve rastgele turlar tamamen tarayıcıda çalışır; yalnızca günün meydan okuması ve skor tablosu Supabase kullanır. Bir kavramla başlarsınız; özeti, görseli ve bağlantılı kavramları her tıklamada Wikipedia'dan canlı gelir. Gezdiğiniz yol, metro haritası gibi çizilir. İsterseniz **4 Tık Meydan Okuması**'nı oynarsınız: birbiriyle ilgisiz iki kavram arasında, yalnızca makalelerdeki gerçek bağlantıları kullanarak en fazla 4 tıkta köprü kurmaya çalışırsınız.
-
-Arayüz Türkçe ve İngilizce. Dil değişince veriler de Türkçe ya da İngilizce Wikipedia'dan gelir.
-
-## Özellikler
-
-**Keşif modu**
-- Arama kutusu (yazarken öneri getirir) ya da "Rastgele kavram" düğmesi
-- Kavram kartı: başlık, kısa tanım, giriş özeti, görsel ve Wikipedia bağlantısı
-- Makalenin giriş bölümünde geçen en fazla 8 bağlantılı kavram, kart olarak
-- **Düşünce rotası:** gezilen her kavram haritada bir istasyon olur. Geri dönüp başka yöne gidince hat dallanır. Bir istasyona tıklayınca o kavrama dönülür.
-- **Bağlantı zinciri (breadcrumb):** haritanın üstünde, kurduğun zincir `Caz › Müzik › Tetris` gibi yazılır. Önceki her halka tıklanabilir; tıklayınca o kavrama dönersin.
-- Rota adres çubuğunda saklanır; bağlantıyı paylaşan kişi aynı rotayı görür. Tarayıcının geri tuşu da çalışır.
-- **Kısa bağlantı:** `…/kavram-gezgini/#Kara_delik` ya da `#Ramen` gibi bir adres, site açılır açılmaz o kavrama gider.
-- Wikipedia'dan veri gelirken başlığın altında sarı bir çubuk akar ve yer tutucu kartlar nabız gibi atar.
-- Her sayfada isteğe bağlı **"Bu sayfadaki tüm bağlantılar"** listesi (açınca yüklenir, aranabilir).
-
-**Rota Avı**
-- "Rota Avı başlat" düğmesi 30 eğlenceli kavramdan (Kleopatra, Caz, Fotosentez, Ramen, Tetris…) rastgele ikisini seçer.
-- Başlangıçtan yalnızca bağlantılara tıklayarak hedefe ulaşmaya çalışırsın. Tık sınırı yoktur; ilerledikçe tık sayın görünür, hedef bağlantılı kavramlar arasında çıkarsa sarı çerçeveyle işaretlenir.
-- Hedefe varınca **"Yol bulundu!"** ekranı çıkar: zincirin tamamı, tık sayısı ve süre. Yolu kopyalayabilir, kaydedebilir ya da yeni bir çift isteyebilirsin.
-- Her çift için en iyi (en az tıklı) sonucun tarayıcıda saklanır. Av adres çubuğunda durur (`#av/tr/Caz|Tetris/Caz|Müzik`), yani paylaşılabilir.
-- Arama kutusu av sırasında gizlenir; zincirin başlangıçtan kopmaması için.
-
-**İsteğe bağlı hesap** (Supabase Auth)
-- Site hesapsız tam çalışır. E-posta ve şifreyle kayıt olan kullanıcı keşif rotalarını ve Rota Avı yollarını kaydeder, **Hesap** sayfasından açar ya da siler; kayıtlar her cihazda görünür.
-- Kayıt, giriş, şifre sıfırlama ve e-posta doğrulama dönüşü kütüphane kullanmadan Supabase Auth REST uç noktalarıyla yapılır.
-- Anlam ayrımı sayfalarında seçenekler kart olarak gösterilir. Bulunamayan sayfalar için "Bunlardan biri olabilir mi?" önerileri çıkar.
+Wikipedia'nın ücretsiz ve anahtarsız API'siyle çalışan bir keşif sitesi. Keşif ve rastgele turlar tamamen tarayıcıda çalışır; yalnızca günün meydan okuması ve skor tablosu Supabase kullanır. Bir kavramla başlarsınız; özeti, görseli ve bağlantılı kavramları her tıklamada Wikipedia'dan canlı gelir. Gezdiğiniz yol, metro haritası gibi çizilir. İsterseniz **Oyunlar ekranı** (`#oyunlar/tr`)
+- Üç oyun tek ekranda, her biri bir cümlelik açıklama, süre ve zorlukla: Rota Avı (rahat, ilk kez oynayanlara), Günün meydan okuması (tek hak, skor tablosu), 4 Tık (hızlı, zorluk seçmeli).
+- Her oyun ilk açıldığında 3 adımlık **"Nasıl oynanır?"** penceresi çıkar; sonra oyundaki **?** düğmesiyle yeniden açılır. Görüldü bilgisi tarayıcıda saklanır.
 
 **4 Tık Meydan Okuması**
-- Tamamen rastgele iki makale seçilir (anlam ayrımı sayfaları elenir)
-- En fazla 4 tık: dördüncü tıkta hedefte değilseniz tur biter
-- Her sayfada önce girişteki bağlantılar, sonra aranabilir tam bağlantı listesi
-- İsteğe bağlı ipucu: hedefe bağlantı veren sayfalar. Bunlardan şu anki sayfada olanlar sarıyla işaretlenir.
-- "Bu çifti geç", "Aynı çifti tekrar dene", "Hedefi keşfet" ve turun bağlantısını kopyalama
-- Oynanan, kazanılan, seri ve en az tık sayısı tarayıcıda (localStorage) saklanır
+- Üç zorluk, her birinin skoru ayrı tutulur:
+  - **Kolay:** Rota Avı'nın 30 bilinen kavramından iki tanesi, 6 tık hakkı, yanlış tıkı 3 kez geri alma.
+  - **Normal:** bilinen bir kavramın girişindeki bağlantılardan seçilen tanıdık kavramlar, 4 tık.
+  - **Zor:** tamamen rastgele makaleler, 4 tık (eski davranış).
+- Girişteki bağlantılar, altlarında bir satırlık açıklamayla kart olarak gösterilir (20 başlık tek istekte). Tüm bağlantılar listesinde bir bağlantının üzerine gelince ya da sekmeyle seçince ne olduğu önizlemede görünür.
+- **Kademeli ipuçları:** 1) hedefin kategorileri, 2) hedefe bağlanan sayfalar (bu sayfada olanlar sarı), 3) "Buradan nereye?": bu sayfadan hedefe bağlanan bir sayfaya giden bağlantılar ya da daha genel bir kavrama gitme önerisi.
+- **Bitiş ekranı öğretir:** 1–2 tıklık daha kısa bir yol varsa gösterilir ("Bu çift 2 tıkta da çözülebiliyordu: …"). Günün meydan okumasında skor tablosundaki en kısa rota da yazılır. Aynı kontrol Rota Avı'nın "Yol bulundu!" ekranında da var.
+- "Bu çifti geç", "Aynı çifti tekrar dene", "Zorluğu değiştir", "Hedefi keşfet" ve turun bağlantısını kopyalama
+- Tur adresi zorluğu da taşır: `#oyun/tr/kolay/Başlangıç|Hedef`. Eski `#oyun/tr/Başlangıç|Hedef` bağlantıları Normal olarak açılır.
+- Oynanan, kazanılan, seri ve en az tık sayısı zorluk başına tarayıcıda (localStorage) saklanır
 
 **Günün meydan okuması** (Supabase)
 - Her gün herkes aynı çifti oynar; her dil (TR/EN) için ayrı bir çift vardır. Gün, İstanbul saatine göre değişir.
+- Çift, Normal zorlukla aynı yöntemle seçilir: 30 bilinen kavramdan ikisinin giriş paragrafındaki bağlantılardan birer tane. Başlangıçta en az 10 bağlantı, hedefe en az 5 sayfa bağlanmalıdır. Uygun çift bulunamazsa eski yönteme (tamamen rastgele) düşülür.
 - Tek hak: tur bitince o gün tekrar oynanamaz.
 - Kazanan, takma adıyla skor gönderir. Sunucu rotanın her adımını Wikipedia'da doğrular ve ancak öyleyse skoru kaydeder.
 - Skor tablosu en az tıktan başlayarak sıralanır. Başkalarının rotaları, kendi turunuzu bitirene kadar gizlidir.
@@ -57,7 +37,8 @@ Keşif modu ve rastgele turlar için sunucu gerekmez. Tarayıcı, MediaWiki Acti
 | Sayfadaki tüm bağlantılar (keşif, açılınca) | `action=parse&prop=links` |
 | Yazarken öneri / "Bunu mu demek istediniz?" | `list=prefixsearch` / `list=search` |
 | Dil değişince aynı kavramın karşılığı | `prop=langlinks` |
-| İpucu: hedefe bağlanan sayfalar | `list=backlinks` |
+| İpucu ve en kısa yol: hedefe bağlanan sayfalar | `list=backlinks` (en fazla 500) |
+| İpucu: hedefin kategorileri | `prop=categories&clshow=!hidden` |
 
 Eski REST uç noktası `page/related` Wikimedia tarafından kapatıldığı için bağlantılı kavramlar, makalenin giriş paragraflarındaki bağlantılardan çıkarılır. Yıllar, tarihler, dosya ve kategori bağlantıları ile bilgi kutusu içindekiler elenir.
 
@@ -74,7 +55,7 @@ Günün meydan okuması ve skor tablosu, sitenin sunucu gerektiren tek parçası
 | --- | --- | --- |
 | `daily_challenges` tablosu | `supabase/migrations/` | Her gün ve dil için bir başlangıç-hedef çifti |
 | `scores` tablosu | `supabase/migrations/` | Kazanılan günlük turlar: takma ad, rota, tık sayısı, ipucu |
-| `kavram-gezgini` Edge Function | `supabase/functions/kavram-gezgini/` | `GET /gunluk`: günün çiftini verir, yoksa seçip kaydeder. `POST /skor`: rotayı doğrulayıp skoru kaydeder. |
+| `kavram-gezgini` Edge Function | `supabase/functions/kavram-gezgini/` | `GET /gunluk`: günün çiftini verir, yoksa tanıdık kavramlardan seçip kaydeder. `POST /skor`: rotayı doğrulayıp skoru kaydeder. |
 | `saved_trails` tablosu | `supabase/migrations/20261201182042_kayitli_rotalar.sql` | Giriş yapan kullanıcının kaydettiği rotalar. Kullanıcı başına en fazla 200. |
 | Supabase Auth | proje ayarları | E-posta + şifre ile isteğe bağlı hesap |
 
@@ -116,7 +97,8 @@ Sonra `http://localhost:8000` adresine gidin.
 
 `app.js` dosyasının başındaki ayarlar:
 
-- `CLICK_LIMIT`: oyundaki tık sınırı (varsayılan 4). Değiştirirseniz rota şeridi kendini uyarlar.
+- `CLICK_LIMIT`: Normal, Zor ve günlük oyundaki tık sınırı (varsayılan 4).
+- `DIFFS`: zorlukların tık sınırı ve geri alma hakkı (Kolay: 6 tık, 3 geri alma).
 - `CARD_COUNT`: keşifte gösterilen bağlantılı kavram sayısı (varsayılan 8).
 - `STR`: tüm arayüz metinleri, Türkçe ve İngilizce.
 - `EXAMPLES`: ana sayfadaki örnek metro hatları.

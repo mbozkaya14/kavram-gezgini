@@ -251,3 +251,71 @@ a.lk{color:var(--ink);text-decoration:none;display:inline-flex;align-items:cente
   .modesw{display:grid;grid-template-columns:1fr 1fr;width:100%}
   .modesw a{justify-content:center;text-align:center;padding:8px 6px;font-size:14.5px;line-height:1.2}
 }
+
+/* games hub */
+.gintro{font-size:18px;color:var(--mute);max-width:62ch;margin:12px 0 22px}
+.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.gcard{border:2px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.gcard.hunt{border-color:var(--yel);border-width:3px}
+.gcard.daily{border-color:var(--red)}
+.gcard.click{border-color:var(--blue)}
+.gcard .badge{margin:0}
+.gcard p{margin:0}
+.gcard .meta{font-size:14px;font-weight:700;color:var(--mute)}
+.gcard .row{margin-top:auto;padding-top:6px}
+.diffs{border:0;margin:0;padding:0;display:grid;gap:8px;width:100%}
+.diffs legend{font-weight:800;margin-bottom:6px;padding:0}
+.diffopt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}
+.diffopt:has(input:checked){border-color:var(--blue);background:color-mix(in srgb,var(--blue) 8%,var(--bg))}
+.diffopt input{margin-top:4px;accent-color:var(--blue);width:18px;height:18px;flex:none}
+.diffopt>span{display:grid;gap:2px}
+
+/* game head */
+.back{display:inline-flex;align-items:center;min-height:36px;font-weight:700;text-decoration:none;margin-bottom:6px}
+.back:hover{text-decoration:underline}
+.titlerow{gap:12px}
+.btn.help{min-width:44px;min-height:44px;padding:0;border-radius:50%;font-size:20px}
+.badge.diff{margin:0}
+.badge.diff.kolay{background:var(--ok);color:#fff}
+.badge.diff.normal{background:var(--blue);color:#fff}
+.badge.diff.zor{background:var(--red);color:#fff}
+
+/* lead links with descriptions, preview */
+.leadgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.lk.lead{border-radius:12px;display:grid;gap:2px;align-content:start;padding:10px 12px;font-weight:400}
+.lk.lead .nm{font-weight:700}
+.lk.lead .ds{font-size:13px;color:var(--mute);line-height:1.3}
+.preview{margin:0;min-height:44px;padding:10px 12px;border-radius:10px;background:var(--panel);font-size:14.5px;color:var(--mute)}
+.preview b{color:var(--ink)}
+
+/* hints, undo */
+.hintbox h3{margin-bottom:2px}
+.tier{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:10px}
+.tier p{margin:0}
+.tag{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px;background:var(--bg)}
+.tag.hot{background:color-mix(in srgb,var(--yel) 35%,var(--bg));border-color:var(--yel)}
+.undobox{display:grid;gap:6px}
+.undobox p{margin:0}
+
+/* shortest path on result screens */
+.shortest{background:rgba(255,255,255,.16);border-radius:12px;padding:12px 14px;display:grid;gap:4px}
+.shortest h3{color:#fff;font-size:16px}
+.shortest p{margin:0;color:#fff;overflow-wrap:anywhere}
+
+/* how-to dialog */
+.helpdlg{border:0;border-radius:20px;padding:0;max-width:min(560px,calc(100vw - 32px));width:100%;background:var(--bg);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.helpdlg::backdrop{background:rgba(10,14,22,.55)}
+.helpdlg form{padding:clamp(20px,4vw,30px);display:grid;gap:16px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.steps li{display:flex;gap:12px;align-items:flex-start}
+.steps p{margin:0}
+.num{flex:none;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.example{background:var(--panel);border-radius:14px;padding:12px 14px}
+.example .small{margin:0 0 6px}
+.example .chain span{background:var(--bg);border:1.5px solid var(--line)}
+.example .chain li.first span,.example .chain li.last span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+@media(max-width:980px){.games{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.leadgrid{grid-template-columns:minmax(0,1fr)}}
+/* touch screens: no hover, so the hover preview line is hidden (lead cards already show descriptions) */
+@media(hover:none){.preview{display:none}}

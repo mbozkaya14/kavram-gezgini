@@ -72,9 +72,73 @@ async function linksTo(lang: string, from: string, to: string): Promise<boolean>
   return !!viaRedirect.query?.pages?.[0]?.links?.length;
 }
 
-// Günlük çift: tamamen rastgele, ama anlam ayrımı sayfası olmayan, bağlantısı olan bir başlangıç
-// ve en az birkaç sayfanın bağlantı verdiği bir hedef (yoksa hedefe ulaşmak imkânsız olur).
-async function pickPair(lang: string): Promise<[string, string]> {
+// Bilinen 30 kavram (sitedeki CURATED listesiyle aynı). Günlük çift bunların girişindeki bağlantılardan seçilir:
+// herkesin tanıdığı konular, ama her gün farklı ve tahmin edilemez.
+const CURATED: Record<string, string[]> = {
+  tr: ['VII. Kleopatra', 'Caz', 'Fotosentez', 'Ramen', 'Tetris', 'Yanardağ', 'Pizza', 'Ahtapot', 'Mona Lisa', 'Satranç',
+    'Kara delik', 'Kahve', 'Dinozor', 'Ay', 'Leonardo da Vinci', 'Çikolata', 'Olimpiyat Oyunları', 'Mısır piramitleri', 'Samuray', 'Vikingler',
+    'Bal arısı', 'İnternet', 'Lale', 'Penguen', 'The Beatles', 'Elektrik', 'İpek Yolu', 'Futbol', 'Wolfgang Amadeus Mozart', 'Gökkuşağı'],
+  en: ['Cleopatra', 'Jazz', 'Photosynthesis', 'Ramen', 'Tetris', 'Volcano', 'Pizza', 'Octopus', 'Mona Lisa', 'Chess',
+    'Black hole', 'Coffee', 'Dinosaur', 'Moon', 'Leonardo da Vinci', 'Chocolate', 'Olympic Games', 'Egyptian pyramids', 'Samurai', 'Vikings',
+    'Western honey bee', 'Internet', 'Tulip', 'Penguin', 'The Beatles', 'Electricity', 'Silk Road', 'Association football', 'Wolfgang Amadeus Mozart', 'Rainbow'],
+};
+const pick = <T,>(arr: T[]): T | undefined => arr.length ? arr[Math.floor(Math.random() * arr.length)] : undefined;
+const YEARISH = /^\d{1,4}$|^\d{3,4}'?(ler|lar|s)$/i;
+
+// Makalenin giriş paragraflarındaki bağlantılar, metindeki sırasıyla (bilgi kutusu ve tablolar hariç).
+async function leadLinks(lang: string, title: string): Promise<string[]> {
+  const j = await wiki(lang, { action: 'parse', page: title, prop: 'text', section: '0', redirects: '1', disableeditsection: '1' });
+  const html: string = j.parse?.text ?? '';
+  const out: string[] = [];
+  for (const para of html.match(/<p>[\s\S]*?<\/p>/g) ?? []) {
+    for (const m of para.matchAll(/href="\/wiki\/([^"#]+)/g)) {
+      let name: string;
+      try { name = decodeURIComponent(m[1]).replace(/_/g, ' '); } catch { continue; }
+      if (name.includes(':') || YEARISH.test(name) || out.includes(name)) continue;
+      out.push(name);
+    }
+  }
+  return out;
+}
+async function isArticle(lang: string, titles: string[]): Promise<Map<string, string>> {
+  // giriş adı -> asıl başlık; anlam ayrımı ve olmayan sayfalar dışarıda kalır
+  const info = await wiki(lang, { action: 'query', prop: 'pageprops', ppprop: 'disambiguation', redirects: '1', titles: titles.join('|') });
+  const q = info.query ?? {};
+  const norm = new Map<string, string>((q.normalized ?? []).map((x: { from: string; to: string }) => [x.from, x.to]));
+  const redir = new Map<string, string>((q.redirects ?? []).map((x: { from: string; to: string }) => [x.from, x.to]));
+  const good = new Set((q.pages ?? []).filter((p: { missing?: boolean; invalid?: boolean; pageprops?: Record<string, string> }) =>
+    !p.missing && !p.invalid && !(p.pageprops && 'disambiguation' in p.pageprops)).map((p: { title: string }) => p.title));
+  const out = new Map<string, string>();
+  for (const t of titles) { let n = norm.get(t) ?? t; n = redir.get(n) ?? n; if (good.has(n)) out.set(t, n); }
+  return out;
+}
+async function enoughLinks(lang: string, t: string) {
+  const l = await wiki(lang, { action: 'query', prop: 'links', titles: t, plnamespace: '0', pllimit: '10' });
+  return (l.query.pages[0].links ?? []).length >= 10;
+}
+async function enoughBacklinks(lang: string, t: string) {
+  const b = await wiki(lang, { action: 'query', list: 'backlinks', bltitle: t, blnamespace: '0', bllimit: '5' });
+  return (b.query.backlinks ?? []).length >= 5;
+}
+
+// Günlük çift: iki bilinen kavramın girişindeki bağlantılardan birer tane (sitedeki "Normal" zorlukla aynı).
+// Başlangıçta en az 10 bağlantı, hedefe en az 5 bağlantı olmalı. Olmazsa eski yönteme (tamamen rastgele) düşer.
+async function pickFamiliarPair(lang: string): Promise<[string, string] | null> {
+  const list = CURATED[lang] ?? [];
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const seeds = [pick(list), pick(list)].filter(Boolean) as string[];
+    if (seeds.length < 2 || seeds[0] === seeds[1]) continue;
+    const leads = await Promise.all(seeds.map((s) => leadLinks(lang, s).catch(() => [] as string[])));
+    const names = leads.map((l) => pick(l.slice(0, 15))).filter(Boolean) as string[];
+    if (names.length < 2) continue;
+    const ok = await isArticle(lang, names);
+    const start = ok.get(names[0]), target = ok.get(names[1]);
+    if (!start || !target || start === target || seeds.includes(start) || seeds.includes(target)) continue;
+    if (await enoughLinks(lang, start) && await enoughBacklinks(lang, target)) return [start, target];
+  }
+  return null;
+}
+async function pickRandomPair(lang: string): Promise<[string, string]> {
   for (let attempt = 0; attempt < 4; attempt++) {
     const rnd = await wiki(lang, { action: 'query', list: 'random', rnnamespace: '0', rnlimit: '10' });
     const titles: string[] = rnd.query.random.map((r: { title: string }) => r.title);
@@ -83,17 +147,16 @@ async function pickPair(lang: string): Promise<[string, string]> {
       .filter((p) => !(p.pageprops && 'disambiguation' in p.pageprops)).map((p) => p.title);
     let start: string | null = null, target: string | null = null;
     for (const t of ok) {
-      if (!start) {
-        const l = await wiki(lang, { action: 'query', prop: 'links', titles: t, plnamespace: '0', pllimit: '10' });
-        if ((l.query.pages[0].links ?? []).length >= 10) { start = t; continue; }
-      } else if (!target && t !== start) {
-        const b = await wiki(lang, { action: 'query', list: 'backlinks', bltitle: t, blnamespace: '0', bllimit: '5' });
-        if ((b.query.backlinks ?? []).length >= 5) { target = t; break; }
-      }
+      if (!start) { if (await enoughLinks(lang, t)) { start = t; continue; } }
+      else if (!target && t !== start && await enoughBacklinks(lang, t)) { target = t; break; }
     }
     if (start && target) return [start, target];
   }
   throw new HttpError(503, 'no_pair_found');
+}
+async function pickPair(lang: string): Promise<[string, string]> {
+  try { const p = await pickFamiliarPair(lang); if (p) return p; } catch (e) { console.error('familiar pair failed', e); }
+  return pickRandomPair(lang);
 }
 
 /* ---------- işlemler ---------- */
