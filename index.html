@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kavram Gezgini</title>
+<meta name="description" content="Wikipedia'dan canlı çekilen özetlerle kavramlar arasında gezin ve 4 Tık Meydan Okuması'nı oynayın.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="topin">
+    <a class="logo" href="#" aria-label="Kavram Gezgini">
+      <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="var(--red)" stroke-width="5"/><rect x="1" y="13" width="30" height="6" rx="1" fill="var(--blue)"/></svg>
+      <span data-i18n="appName">Kavram Gezgini</span>
+    </a>
+    <nav class="tabs" aria-label="Modlar">
+      <a href="#" id="tabExplore" data-i18n="tabExplore">Keşif</a>
+      <a href="#oyun/tr" id="tabGame"><span class="long" data-i18n="tabGame">4 Tık Meydan Okuması</span><span class="short" data-i18n="tabGameShort">4 Tık</span></a>
+    </nav>
+    <div class="langs" role="group" aria-label="Dil / Language">
+      <button type="button" data-lang="tr" aria-pressed="true">TR</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="view" aria-live="polite">
+  <p class="band muted">Yükleniyor…</p>
+</main>
+
+<footer class="foot">
+  <p><span data-i18n="credit">Metin ve görseller Wikipedia'dan, CC BY-SA lisansıyla.</span> <span data-i18n="creditApi">Veriler her tıklamada Wikipedia API'sinden canlı çekilir; anahtar ya da sunucu yok.</span></p>
+</footer>
+
+<noscript><p class="band">Bu site JavaScript gerektirir. / This site needs JavaScript.</p></noscript>
+<script src="app.js" defer></script>
+</body>
+</html>

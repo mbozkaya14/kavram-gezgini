@@ -1,1 +1,85 @@
-# kavram-gezgini
+# Kavram Gezgini
+
+Wikipedia'nın ücretsiz ve anahtarsız API'siyle çalışan, sunucusuz (zero-backend) bir keşif sitesi. Bir kavramla başlarsınız; özeti, görseli ve bağlantılı kavramları her tıklamada Wikipedia'dan canlı gelir. Gezdiğiniz yol, metro haritası gibi çizilir. İsterseniz **4 Tık Meydan Okuması**'nı oynarsınız: birbiriyle ilgisiz iki kavram arasında, yalnızca makalelerdeki gerçek bağlantıları kullanarak en fazla 4 tıkta köprü kurmaya çalışırsınız.
+
+Arayüz Türkçe ve İngilizce. Dil değişince veriler de Türkçe ya da İngilizce Wikipedia'dan gelir.
+
+## Özellikler
+
+**Keşif modu**
+- Arama kutusu (yazarken öneri getirir) ya da "Rastgele kavram" düğmesi
+- Kavram kartı: başlık, kısa tanım, giriş özeti, görsel ve Wikipedia bağlantısı
+- Makalenin giriş bölümünde geçen en fazla 8 bağlantılı kavram, kart olarak
+- **Düşünce rotası:** gezilen her kavram haritada bir istasyon olur. Geri dönüp başka yöne gidince hat dallanır. Bir istasyona tıklayınca o kavrama dönülür.
+- Rota adres çubuğunda saklanır; bağlantıyı paylaşan kişi aynı rotayı görür. Tarayıcının geri tuşu da çalışır.
+- Anlam ayrımı sayfalarında seçenekler kart olarak gösterilir. Bulunamayan sayfalar için "Bunlardan biri olabilir mi?" önerileri çıkar.
+
+**4 Tık Meydan Okuması**
+- Tamamen rastgele iki makale seçilir (anlam ayrımı sayfaları elenir)
+- En fazla 4 tık: dördüncü tıkta hedefte değilseniz tur biter
+- Her sayfada önce girişteki bağlantılar, sonra aranabilir tam bağlantı listesi
+- İsteğe bağlı ipucu: hedefe bağlantı veren sayfalar. Bunlardan şu anki sayfada olanlar sarıyla işaretlenir.
+- "Bu çifti geç", "Aynı çifti tekrar dene", "Hedefi keşfet" ve turun bağlantısını kopyalama
+- Oynanan, kazanılan, seri ve en az tık sayısı tarayıcıda (localStorage) saklanır
+
+## Nasıl çalışır
+
+Sunucu, veritabanı ya da API anahtarı yok. Tarayıcı, MediaWiki Action API'sine doğrudan istek atar. `origin=*` parametresi anonim, siteler arası (CORS) isteklere izin verir.
+
+| İş | API çağrısı |
+| --- | --- |
+| Özet, görsel, kısa tanım (20 sayfaya kadar tek istekte) | `action=query&prop=extracts\|pageimages\|description\|pageprops` |
+| Giriş bölümündeki bağlantılar, metindeki sırasıyla | `action=parse&prop=text&section=0` |
+| Sayfadaki tüm bağlantılar (oyun) | `action=parse&prop=links` |
+| Rastgele makale | `list=random` |
+| Yazarken öneri / "Bunu mu demek istediniz?" | `list=prefixsearch` / `list=search` |
+| Dil değişince aynı kavramın karşılığı | `prop=langlinks` |
+| İpucu: hedefe bağlanan sayfalar | `list=backlinks` |
+
+Eski REST uç noktası `page/related` Wikimedia tarafından kapatıldığı için bağlantılı kavramlar, makalenin giriş paragraflarındaki bağlantılardan çıkarılır. Yıllar, tarihler, dosya ve kategori bağlantıları ile bilgi kutusu içindekiler elenir.
+
+Wikimedia 2026'dan beri API isteklerine hız sınırı uyguluyor. Site bu yüzden:
+- daha önce çekilen her yanıtı oturum boyunca önbellekte tutar,
+- toplu ön yükleme yapmaz; keşifte her tıklama 2, oyunda 3 istek gönderir,
+- kendini `Api-User-Agent` başlığıyla tanıtır.
+
+## Yerelde çalıştırma
+
+`index.html` dosyasını tarayıcıda açmanız yeterli. Bazı tarayıcılar dosyadan açılan sayfalarda kısıtlama yapıyorsa klasörde basit bir sunucu başlatın:
+
+```
+python3 -m http.server 8000
+```
+
+Sonra `http://localhost:8000` adresine gidin.
+
+## GitHub Pages ile yayınlama
+
+1. GitHub'da yeni bir depo oluşturun ve `index.html`, `style.css`, `app.js` ile `README.md` dosyalarını yükleyin.
+2. **Settings → Pages** bölümüne gidin.
+3. **Build and deployment** altında **Source** için *Deploy from a branch* seçin, `main` dalını ve `/ (root)` klasörünü seçip **Save**'e basın.
+4. Bir iki dakika sonra site `https://<kullanıcı-adınız>.github.io/<depo-adı>/` adresinde yayında olur.
+
+## Özelleştirme
+
+`app.js` dosyasının başındaki ayarlar:
+
+- `CLICK_LIMIT`: oyundaki tık sınırı (varsayılan 4). Değiştirirseniz rota şeridi kendini uyarlar.
+- `CARD_COUNT`: keşifte gösterilen bağlantılı kavram sayısı (varsayılan 8).
+- `STR`: tüm arayüz metinleri, Türkçe ve İngilizce.
+- `EXAMPLES`: ana sayfadaki örnek metro hatları.
+
+Renkler ve yazı tipi `style.css` dosyasının başındaki değişkenlerdedir (`--red`, `--blue`, `--yel` vb.). Açık ve koyu tema aynı değişkenlerden `light-dark()` ile üretilir.
+
+## Denetim listesi
+
+- [x] Kodda gizli anahtar yok; Wikipedia anahtar istemiyor.
+- [x] Wikipedia'dan gelen metinler sayfaya `innerHTML` ile değil `textContent` ile basılıyor.
+- [x] localStorage'dan okunan skorlar `Number()` ile sayıya çevriliyor.
+- [x] localStorage'da yalnızca dil tercihi ve oyun skorları var; kişisel veri yok.
+- [x] Bağlantı kopması, bulunamayan sayfa, hız sınırı (HTTP 429) ve görseli olmayan makaleler için Türkçe mesajlar var.
+- [x] Telefon genişliğinde (360–400 px) yatay kaydırma yok.
+
+## Lisans ve kaynak gösterme
+
+Kavram metinleri ve görseller Wikipedia'dan gelir ve [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/) lisansıyla kullanılır. Site her sayfanın altında bunu belirtir ve her kavram için Wikipedia'daki asıl makaleye bağlantı verir.
