@@ -55,7 +55,33 @@ const STR = {
     submitted: 'Skor tablosunda {n}. sıradasın!', errNickTaken: 'Bu takma ad bugün zaten kullanıldı. Başka bir ad dene.',
     errNick: 'Takma ad 2–24 karakter olmalı; harf, rakam, boşluk ve _ . - kullanabilirsin.',
     errStep: 'Rotan doğrulanamadı ({n}. adım). Sayfa bu arada değişmiş olabilir.', errSubmit: 'Skor gönderilemedi. Biraz sonra tekrar dene.',
-    shareDaily: 'Günün meydan okumasını paylaş'
+    shareDaily: 'Günün meydan okumasını paylaş',
+    crumbs: 'Kurduğun bağlantı zinciri', allHere: 'Bu sayfadaki tüm bağlantılar',
+    huntName: 'Rota Avı', huntStart: 'Rota Avı başlat', huntStop: 'Rota Avını bitir', huntNew: 'Yeni çift',
+    huntIntro: '“{a}” sayfasından başla, yalnızca bağlantılara tıklayarak “{b}” sayfasına ulaş. Tık sınırı yok; zincirin ne kadar kısa olursa o kadar iyi.',
+    huntPicking: 'İki kavram seçiliyor…', huntFail: 'Çift hazırlanamadı. Tekrar dene.',
+    huntSoFar: 'Şu ana kadar {n} tık', huntBest: 'Bu çiftte en iyin: {n} tık', backToStart: 'Başlangıca dön',
+    found: 'Yol bulundu!', foundText: '“{a}” ile “{b}” arasını {n} tıkta bağladın.', foundTime: 'Süre: {t}',
+    copyPath: 'Yolu kopyala', keepExploring: 'Keşfe devam et',
+    account: 'Hesap', signIn: 'Giriş yap', signUp: 'Kayıt ol', signOut: 'Çıkış yap',
+    acctTitle: 'Rotalarını sakla, her cihazda devam et',
+    acctText: 'Hesap açmak isteğe bağlı; site hesapsız da tam çalışır. Giriş yaparsan:',
+    perk1: 'Keşif rotalarını kaydeder, istediğin zaman kaldığın yerden açarsın.',
+    perk2: 'Rota Avı’nda bulduğun yollar tık sayılarıyla birlikte saklanır.',
+    perk3: 'Kayıtların, aynı hesapla girdiğin her cihazda görünür.',
+    email: 'E-posta', password: 'Şifre', pwHint: 'En az 8 karakter.', forgot: 'Şifremi unuttum', sendReset: 'Sıfırlama bağlantısı gönder',
+    checkMail: 'Doğrulama bağlantısını {e} adresine gönderdik. Bağlantıya tıklayınca giriş yapmış olursun.',
+    resetSent: '{e} adresine bir hesap kayıtlıysa şifre sıfırlama bağlantısı gönderildi.',
+    newPw: 'Yeni şifreni belirle', savePw: 'Şifreyi kaydet', pwSaved: 'Şifren güncellendi.',
+    welcome: 'Hoş geldin! Giriş yaptın.', signedInAs: '{e} olarak giriş yaptın.',
+    authErrCreds: 'E-posta ya da şifre hatalı.', authErrConfirm: 'E-postanı henüz doğrulamadın. Gelen kutundaki bağlantıya tıkla.',
+    authErrExists: 'Bu e-postayla zaten bir hesap var. Giriş yapmayı dene.', authErrWeak: 'Şifre en az 8 karakter olmalı.',
+    authErrEmail: 'Geçerli bir e-posta adresi yaz.', authErrRate: 'Çok fazla deneme yapıldı. Biraz bekleyip tekrar dene.',
+    authErr: 'İşlem tamamlanamadı. Biraz sonra tekrar dene.', sessionGone: 'Oturumun sona erdi. Tekrar giriş yap.',
+    saved: 'Kayıtlı rotaların', savedEmpty: 'Henüz kayıtlı rotan yok. Keşifte “Rotayı kaydet”e bas.', savedErr: 'Kayıtlar yüklenemedi.',
+    open: 'Aç', del: 'Sil', saveTrail: 'Rotayı kaydet', savePath: 'Yolu kaydet', saving: 'Kaydediliyor…', savedOk: 'Kaydedildi',
+    saveFail: 'Kaydedilemedi', saveLimit: 'Kayıt sınırına (200) ulaştın; eskilerden birkaçını sil.', loginToSave: 'Kaydetmek için giriş yap',
+    kindTrail: 'Keşif rotası', kindHunt: 'Rota Avı'
   },
   en: {
     appName: 'Concept Explorer', tabExplore: 'Explore', tabGame: '4-Click Challenge', tabGameShort: '4 Clicks',
@@ -97,13 +123,49 @@ const STR = {
     submitted: 'You’re number {n} on the leaderboard!', errNickTaken: 'That nickname was already used today. Try another.',
     errNick: 'Nicknames are 2–24 characters: letters, digits, spaces and _ . -',
     errStep: 'Your route couldn’t be verified (step {n}). The page may have changed meanwhile.', errSubmit: 'Couldn’t submit the score. Try again shortly.',
-    shareDaily: 'Share today’s challenge'
+    shareDaily: 'Share today’s challenge',
+    crumbs: 'Your chain of associations', allHere: 'All links on this page',
+    huntName: 'Path Hunt', huntStart: 'Start a Path Hunt', huntStop: 'End the Path Hunt', huntNew: 'New pair',
+    huntIntro: 'Start at “{a}” and reach “{b}” by clicking links only. No click limit, but the shorter your chain, the better.',
+    huntPicking: 'Picking two concepts…', huntFail: 'Couldn’t set up a pair. Try again.',
+    huntSoFar: '{n} clicks so far', huntBest: 'Your best for this pair: {n} clicks', backToStart: 'Back to start',
+    found: 'Path Found!', foundText: 'You linked “{a}” to “{b}” in {n} clicks.', foundTime: 'Time: {t}',
+    copyPath: 'Copy the path', keepExploring: 'Keep exploring',
+    account: 'Account', signIn: 'Sign in', signUp: 'Sign up', signOut: 'Sign out',
+    acctTitle: 'Keep your trails and pick up on any device',
+    acctText: 'An account is optional; the site works fully without one. If you sign in:',
+    perk1: 'Save your exploration trails and reopen them where you left off.',
+    perk2: 'Paths you find in Path Hunt are kept with their click counts.',
+    perk3: 'Your saves show up on every device you sign in on.',
+    email: 'Email', password: 'Password', pwHint: 'At least 8 characters.', forgot: 'Forgot password', sendReset: 'Send reset link',
+    checkMail: 'We sent a confirmation link to {e}. Click it and you’re signed in.',
+    resetSent: 'If {e} has an account, a password reset link is on its way.',
+    newPw: 'Set a new password', savePw: 'Save password', pwSaved: 'Your password was updated.',
+    welcome: 'Welcome! You’re signed in.', signedInAs: 'Signed in as {e}.',
+    authErrCreds: 'Wrong email or password.', authErrConfirm: 'You haven’t confirmed your email yet. Click the link in your inbox.',
+    authErrExists: 'An account with this email already exists. Try signing in.', authErrWeak: 'Passwords need at least 8 characters.',
+    authErrEmail: 'Enter a valid email address.', authErrRate: 'Too many attempts. Wait a moment and try again.',
+    authErr: 'That didn’t work. Try again shortly.', sessionGone: 'Your session ended. Sign in again.',
+    saved: 'Your saved trails', savedEmpty: 'No saved trails yet. Press “Save trail” while exploring.', savedErr: 'Your saves couldn’t load.',
+    open: 'Open', del: 'Delete', saveTrail: 'Save trail', savePath: 'Save path', saving: 'Saving…', savedOk: 'Saved',
+    saveFail: 'Couldn’t save', saveLimit: 'You’ve hit the 200-save limit; delete a few old ones.', loginToSave: 'Sign in to save',
+    kindTrail: 'Exploration trail', kindHunt: 'Path Hunt'
   }
 };
 const EXAMPLES = {
   tr: [['Espresso', 'Kahve', 'Kafein', 'Uyku'], ['Ay', 'Apollo 11', 'Neil Armstrong', 'Kara delik'], ['Mimar Sinan', 'Süleymaniye Camii', 'Lale Devri', 'Fotosentez']],
   en: [['Espresso', 'Coffee', 'Caffeine', 'Sleep'], ['Moon', 'Apollo 11', 'Neil Armstrong', 'Black hole'], ['Sourdough', 'Bread', 'Tulip mania', 'Photosynthesis']]
 };
+// Rota Avı (Path Hunt): 30 eğlenceli kavram; her turda bunlardan rastgele ikisi seçilir.
+// Başlıklar o dildeki Wikipedia makalesinin adıdır; yönlendirmeler çözülür, bulunamayan ya da anlam ayrımı olan atlanır.
+const CURATED = [
+  ['VII. Kleopatra', 'Cleopatra'], ['Caz', 'Jazz'], ['Fotosentez', 'Photosynthesis'], ['Ramen', 'Ramen'], ['Tetris', 'Tetris'],
+  ['Yanardağ', 'Volcano'], ['Pizza', 'Pizza'], ['Ahtapot', 'Octopus'], ['Mona Lisa', 'Mona Lisa'], ['Satranç', 'Chess'],
+  ['Kara delik', 'Black hole'], ['Kahve', 'Coffee'], ['Dinozor', 'Dinosaur'], ['Ay', 'Moon'], ['Leonardo da Vinci', 'Leonardo da Vinci'],
+  ['Çikolata', 'Chocolate'], ['Olimpiyat Oyunları', 'Olympic Games'], ['Mısır piramitleri', 'Egyptian pyramids'], ['Samuray', 'Samurai'], ['Vikingler', 'Vikings'],
+  ['Bal arısı', 'Western honey bee'], ['İnternet', 'Internet'], ['Lale', 'Tulip'], ['Penguen', 'Penguin'], ['The Beatles', 'The Beatles'],
+  ['Elektrik', 'Electricity'], ['İpek Yolu', 'Silk Road'], ['Futbol', 'Association football'], ['Wolfgang Amadeus Mozart', 'Wolfgang Amadeus Mozart'], ['Gökkuşağı', 'Rainbow']
+].map(([tr, en]) => ({ tr, en }));
 const NS = new Set(['dosya','file','image','resim','kategori','category','vikipedi','wikipedia','şablon','template','yardım','help','portal','özel','special','kullanıcı','user','tartışma','talk','modül','module','taslak','draft','mediawiki','vikisözlük','wiktionary']);
 const MONTHS = /^(\d{1,2} (ocak|şubat|mart|nisan|mayıs|haziran|temmuz|ağustos|eylül|ekim|kasım|aralık)|(january|february|march|april|may|june|july|august|september|october|november|december) \d{1,2})$/i;
 
@@ -111,8 +173,15 @@ const MONTHS = /^(\d{1,2} (ocak|şubat|mart|nisan|mayıs|haziran|temmuz|ağustos
 const $ = s => document.querySelector(s);
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem(k, String(v)); } catch (e) {} }
+  set(k, v) { try { localStorage.setItem(k, String(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} }
 };
+// Pulse state: while any fetch() is in flight, <body> gets .loading (a moving bar under the header, pulsing skeletons).
+let inFlight = 0;
+function busy(on) {
+  inFlight = Math.max(0, inFlight + (on ? 1 : -1));
+  document.body.classList.toggle('loading', inFlight > 0);
+}
 let lang = STR[store.get('kg_lang', 'tr')] ? store.get('kg_lang', 'tr') : 'tr';
 const t = (k, v = {}) => (STR[lang][k] ?? k).replace(/\{(\w+)\}/g, (_, x) => v[x] ?? '');
 
@@ -166,12 +235,15 @@ async function api(params, { L = lang, fresh = false } = {}) {
   if (!fresh && cache.has(key)) return cache.get(key);
   const job = (async () => {
     let res;
-    try { res = await fetch(key, agentOk ? { headers: { 'Api-User-Agent': API_AGENT } } : {}); }
-    catch (e) {
-      if (!agentOk) throw new ApiError('net');
-      agentOk = false;
-      try { res = await fetch(key); } catch (e2) { throw new ApiError('net'); }
-    }
+    busy(true);
+    try {
+      try { res = await fetch(key, agentOk ? { headers: { 'Api-User-Agent': API_AGENT } } : {}); }
+      catch (e) {
+        if (!agentOk) throw new ApiError('net');
+        agentOk = false;
+        try { res = await fetch(key); } catch (e2) { throw new ApiError('net'); }
+      }
+    } finally { busy(false); }
     if (res.status === 429) throw new ApiError('rate');
     if (!res.ok) throw new ApiError('net', 'HTTP ' + res.status);
     const j = await res.json();
@@ -289,6 +361,109 @@ async function leaderboard(day, L = lang) {
 const dailyKey = (day, L = lang) => `kg_daily_${L}_${day}`;
 function dailyRecord(day, L = lang) { try { return JSON.parse(store.get(dailyKey(day, L), 'null')); } catch (e) { return null; } }
 
+/* ---------- isteğe bağlı hesap: Supabase Auth (REST, kütüphanesiz) ---------- */
+// Oturum localStorage'da durur (supabase-js de aynısını yapar). Erişim anahtarı süresi dolunca yenilenir.
+const auth = {
+  s: null,
+  load() {
+    try {
+      const v = JSON.parse(store.get('kg_session', 'null'));
+      if (v && typeof v.access_token === 'string' && typeof v.refresh_token === 'string' && v.user && v.user.id) this.s = v;
+    } catch (e) { this.s = null; }
+  },
+  save(s) {
+    this.s = s || null;
+    if (this.s) store.set('kg_session', JSON.stringify(this.s)); else store.del('kg_session');
+    renderAcct();
+  },
+  get user() { return this.s ? this.s.user : null; }
+};
+const authRedirect = () => /^https?:$/.test(location.protocol) ? location.origin + location.pathname : SITE_URL;
+async function authReq(path, body, bearer, method = 'POST') {
+  busy(true);
+  try {
+    const headers = { apikey: SUPABASE_KEY };
+    if (body) headers['Content-Type'] = 'application/json';
+    if (bearer) headers.Authorization = 'Bearer ' + bearer;
+    const res = await fetch(`${SUPABASE_URL}/auth/v1/${path}`, { method, headers, body: body ? JSON.stringify(body) : undefined });
+    let data = {};
+    try { data = await res.json(); } catch (e) {}
+    if (!res.ok) {
+      const err = new ApiError('auth', data.msg || data.error_description || data.message);
+      err.status = res.status; err.code = data.error_code || data.code || data.error || '';
+      throw err;
+    }
+    return data;
+  } catch (e) { throw e instanceof ApiError ? e : new ApiError('net'); }
+  finally { busy(false); }
+}
+const toSession = d => (d && d.access_token && d.user) ? {
+  access_token: d.access_token, refresh_token: d.refresh_token,
+  expires_at: Number(d.expires_at) || Math.floor(Date.now() / 1000) + (Number(d.expires_in) || 3600),
+  user: { id: String(d.user.id), email: String(d.user.email || '') }
+} : null;
+let refreshing = null;
+async function accessToken() {
+  const s = auth.s;
+  if (!s) return null;
+  if (s.expires_at - 60 > Date.now() / 1000) return s.access_token;
+  refreshing = refreshing || authReq('token?grant_type=refresh_token', { refresh_token: s.refresh_token })
+    .then(d => { auth.save(toSession(d)); return auth.s && auth.s.access_token; })
+    .catch(e => { if (e.kind === 'auth') auth.save(null); return null; })
+    .finally(() => { refreshing = null; });
+  return refreshing;
+}
+function authMessage(e) {
+  const c = String(e && e.code || '');
+  if (e && e.kind === 'net') return t('netErr');
+  if (e && e.status === 429 || c.startsWith('over_')) return t('authErrRate');
+  if (c === 'invalid_credentials' || c === 'invalid_grant') return t('authErrCreds');
+  if (c === 'email_not_confirmed') return t('authErrConfirm');
+  if (c === 'user_already_exists' || c === 'email_exists') return t('authErrExists');
+  if (c === 'weak_password') return t('authErrWeak');
+  if (c === 'email_address_invalid' || c === 'validation_failed') return t('authErrEmail');
+  return t('authErr');
+}
+// Kayıtlı rotalar: PostgREST üzerinden, kullanıcının kendi anahtarıyla. RLS yalnızca kendi satırlarını gösterir.
+async function rest(path, { method = 'GET', body } = {}) {
+  const tok = await accessToken();
+  if (!tok) throw new ApiError('noauth');
+  busy(true);
+  try {
+    const headers = { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + tok };
+    if (body) { headers['Content-Type'] = 'application/json'; headers.Prefer = 'return=minimal'; }
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, { method, headers, body: body ? JSON.stringify(body) : undefined });
+    if (res.status === 401) { auth.save(null); throw new ApiError('noauth'); }
+    if (!res.ok) {
+      let d = {};
+      try { d = await res.json(); } catch (e) {}
+      const err = new ApiError('net', 'HTTP ' + res.status); err.code = String(d.message || '');
+      throw err;
+    }
+    return method === 'GET' ? res.json() : null;
+  } catch (e) { throw e instanceof ApiError ? e : new ApiError('net'); }
+  finally { busy(false); }
+}
+const savedTrails = () => rest('saved_trails?select=id,created_at,lang,kind,path,start_title,target_title,clicks&order=created_at.desc&limit=200');
+const saveTrailRow = row => rest('saved_trails', { method: 'POST', body: row });
+const deleteTrailRow = id => rest('saved_trails?id=eq.' + encodeURIComponent(id), { method: 'DELETE' });
+
+// "Rotayı kaydet" düğmesi: girişliyse kaydeder, değilse hesap sayfasına götürür.
+function saveButton(labelKey, getRow) {
+  if (!auth.user) return el('a', { class: 'btn', href: '#hesap', text: t('loginToSave') });
+  const b = el('button', { class: 'btn', type: 'button', text: t(labelKey) });
+  b.addEventListener('click', async () => {
+    b.disabled = true; b.textContent = t('saving');
+    try { await saveTrailRow(getRow()); b.textContent = t('savedOk'); }
+    catch (e) {
+      b.disabled = false;
+      b.textContent = e.kind === 'noauth' ? t('sessionGone') : /saved_trails_limit/.test(e.code || '') ? t('saveLimit') : t('saveFail');
+      if (e.kind !== 'noauth') setTimeout(() => { b.textContent = t(labelKey); }, 2400);
+    }
+  });
+  return b;
+}
+
 /* ---------- shared pieces ---------- */
 const view = $('#view');
 let navTok = 0;
@@ -401,9 +576,28 @@ function drawMap(svg, roots, { current = null, onPick, minH = 120 } = {}) {
 }
 
 /* ---------- state and routing ---------- */
-const S = { mode: 'home', roots: [], cur: null, seq: 0, lastExplore: '', game: null };
-const exploreHash = (titles, L = lang) => '#kesif/' + L + '/' + titles.map(encodeURIComponent).join('|');
+// history: the chain of topics the user clicked through, from the first one to the current one.
+// hunt: the active Path Hunt ({ L, start, target, t0 }) or null.
+const S = { mode: 'home', roots: [], cur: null, seq: 0, lastExplore: '', game: null, history: [], hunt: null, flash: null, recovery: false };
+// The hash always carries the chain, so the current topic is its last item.
+// Explore: #kesif/tr/A|B|C   Path Hunt: #av/tr/Start|Target/A|B|C   Shortcut: #Kara_delik (opens that topic)
+const enc = titles => titles.map(encodeURIComponent).join('|');
+function exploreHash(titles, L = lang) {
+  const h = S.hunt;
+  if (h && h.L === L && titles[0] === h.start) return `#av/${L}/${enc([h.start, h.target])}/${enc(titles)}`;
+  return '#kesif/' + L + '/' + enc(titles);
+}
 const nodePath = n => { const p = []; while (n) { p.unshift(n.title); n = n.parent; } return p; };
+// Find or create the metro-map node for a chain, so branches stay on the map.
+function treeNode(chain) {
+  let parent = null, pool = S.roots;
+  for (const title of chain) {
+    let n = pool.find(x => x.title === title);
+    if (!n) { n = { id: S.seq++, title, kids: [], parent }; pool.push(n); }
+    parent = n; pool = n.kids;
+  }
+  return parent;
+}
 
 function setLang(L, rerenderStatic = true) {
   if (!STR[L]) return;
@@ -416,14 +610,30 @@ function applyStatic() {
   document.querySelectorAll('[data-i18n]').forEach(n => { n.textContent = t(n.dataset.i18n); });
   document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
   $('#tabGame').setAttribute('href', '#oyun/' + lang);
-  $('#tabExplore').setAttribute('href', S.lastExplore && S.lastExplore.startsWith('#kesif/' + lang + '/') ? S.lastExplore : '#');
+  $('#tabExplore').setAttribute('href', S.lastExplore && /^#(kesif|av)\//.test(S.lastExplore) && S.lastExplore.split('/')[1] === lang ? S.lastExplore : '#');
+  renderAcct();
 }
 function setMode(m) {
   S.mode = m;
-  const [on, off] = m === 'game' ? ['#tabGame', '#tabExplore'] : ['#tabExplore', '#tabGame'];
-  $(on).setAttribute('aria-current', 'page'); $(off).removeAttribute('aria-current');
+  for (const id of ['#tabGame', '#tabExplore', '#acct']) $(id).removeAttribute('aria-current');
+  const on = { game: '#tabGame', explore: '#tabExplore', home: '#tabExplore', account: '#acct' }[m];
+  if (on) $(on).setAttribute('aria-current', 'page');
   if (m === 'game') document.title = t('tabGame') + ' · ' + t('appName');
   if (m === 'home') document.title = t('appName');
+  if (m === 'account') document.title = t('account') + ' · ' + t('appName');
+}
+function renderAcct() {
+  const a = $('#acct');
+  if (!a) return;
+  const u = auth.user;
+  const label = u ? (u.email.split('@')[0] || t('account')) : t('signIn');
+  const icon = sv('svg', { viewBox: '0 0 24 24', width: '22', height: '22', 'aria-hidden': 'true' });
+  icon.append(sv('circle', { cx: 12, cy: 8, r: 4, fill: 'none', stroke: 'currentColor', 'stroke-width': 2.5 }),
+    sv('path', { d: 'M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6', fill: 'none', stroke: 'currentColor', 'stroke-width': 2.5, 'stroke-linecap': 'round' }));
+  a.replaceChildren(icon, el('span', { class: 'lbl', text: label }));
+  a.title = u ? u.email : t('signIn');
+  a.setAttribute('aria-label', u ? t('account') + ': ' + u.email : t('signIn'));
+  a.classList.toggle('in', !!u);
 }
 function parts() {
   const raw = location.hash.slice(1);
@@ -432,14 +642,46 @@ function parts() {
   try { list = rest.join('/').split('|').filter(Boolean).map(decodeURIComponent); } catch (e) { list = []; }
   return { m, L, list };
 }
+const MODES = new Set(['', 'kesif', 'av', 'oyun', 'gunluk', 'hesap']);
 function route() {
+  if (consumeAuthHash()) return;
   const { m, L, list } = parts();
-  if (L && STR[L] && L !== lang) { setLang(L); if (m === 'kesif') { S.roots = []; S.cur = null; } }
+  if (L && STR[L] && L !== lang) { setLang(L); if (m === 'kesif' || m === 'av') { S.roots = []; S.cur = null; S.hunt = null; } }
   applyStatic();
-  if (m === 'kesif' && list.length) return openPath(list);
+  if (m === 'kesif' && list.length) { S.hunt = null; return openPath(list); }
+  if (m === 'av') return openHunt();
+  if (m === 'hesap') return showAccount();
   if (m === 'gunluk') return startDaily();
   if (m === 'oyun') return startGame(list.length >= 2 ? list.slice(0, 2) : list.length === 1 ? [list[0], null] : null);
+  // A bare topic in the hash (#Ramen, #Black_hole) boots straight into that topic.
+  const raw = location.hash.slice(1);
+  if (raw && !MODES.has(m) && !raw.includes('/')) {
+    let title = '';
+    try { title = decodeURIComponent(raw).replace(/_/g, ' ').trim(); } catch (e) {}
+    if (title && title.length <= 255) {
+      S.hunt = null;
+      history.replaceState(null, '', exploreHash([title]));
+      return openPath([title]);
+    }
+  }
   showHome();
+}
+// Path Hunt from the hash: #av/tr/Start|Target/A|B|C
+function openHunt() {
+  const seg = location.hash.slice(1).split('/');
+  let pair = [], chain = [];
+  try {
+    pair = (seg[2] || '').split('|').map(decodeURIComponent);
+    chain = seg.slice(3).join('/').split('|').filter(Boolean).map(decodeURIComponent);
+  } catch (e) { pair = []; }
+  if (pair.length !== 2 || !pair[0] || !pair[1] || pair[0] === pair[1]) return showHome();
+  const h = S.hunt;
+  if (!h || h.L !== lang || h.start !== pair[0] || h.target !== pair[1]) {
+    S.hunt = { L: lang, start: pair[0], target: pair[1], t0: Date.now() };
+    S.roots = []; S.cur = null;
+  }
+  if (chain[0] !== pair[0]) chain = [pair[0]];
+  openPath(chain);
 }
 window.addEventListener('hashchange', route);
 
@@ -449,6 +691,8 @@ async function switchLang(L) {
   const old = lang, cur = S.mode === 'explore' && S.cur ? S.cur.title : null;
   setLang(L);
   if (S.mode === 'game') { location.hash = (S.game && S.game.daily ? '#gunluk/' : '#oyun/') + L; return; }
+  if (S.mode === 'account') { showAccount(); return; }
+  S.hunt = null;
   if (!cur) { showHome(); return; }
   S.roots = []; S.cur = null;
   try {
@@ -471,13 +715,14 @@ function showHome(note) {
   });
   const rndBtn = el('button', { class: 'btn', type: 'button', text: t('random') });
   rndBtn.addEventListener('click', () => goRandom(rndBtn));
+  S.hunt = null;
   mount(el('section', { class: 'band home' },
     el('div', {},
       note ? el('p', { class: 'badge', text: note }) : null,
       el('h1', { text: t('heroTitle') }),
       el('p', { class: 'lead', text: t('heroText') }),
       searchForm(false),
-      el('div', { class: 'row', style: 'margin-top:12px' }, rndBtn, el('a', { class: 'btn blue', href: '#oyun/' + lang, text: t('startGame') }))
+      el('div', { class: 'row', style: 'margin-top:12px' }, rndBtn, huntToggle(), el('a', { class: 'btn blue', href: '#oyun/' + lang, text: t('startGame') }))
     ),
     el('div', { class: 'mapcard' }, el('p', { class: 'small', text: t('tryThese') }), wrap)
   ));
@@ -491,54 +736,79 @@ const homeRO = new ResizeObserver(() => homeDraw && S.mode === 'home' && homeDra
 /* ---------- explore ---------- */
 function openPath(titles) {
   setMode('explore');
-  let parent = null, pool = S.roots;
-  for (const title of titles) {
-    let n = pool.find(x => x.title === title);
-    if (!n) { n = { id: S.seq++, title, kids: [], parent }; pool.push(n); }
-    parent = n; pool = n.kids;
-  }
-  S.cur = parent;
-  S.lastExplore = location.hash;
-  applyStatic();
-  showConcept(parent);
+  S.history = titles.slice(0, -1);       // loadTopic pushes the last one
+  return loadTopic(titles[titles.length - 1]);
 }
 const trailSvg = sv('svg', { class: 'map', role: 'img' });
 const trailWrap = el('div', { class: 'scroll' }, trailSvg);
 const trailRO = new ResizeObserver(() => { if (S.mode === 'explore') drawTrail(); });
 trailRO.observe(trailWrap);
+const crumbBox = el('nav', { class: 'crumbs' });
 function drawTrail() {
-  trailSvg.setAttribute('aria-label', t('trail') + ': ' + nodePath(S.cur).join(' → '));
+  trailSvg.setAttribute('aria-label', t('trail') + ': ' + S.history.join(' → '));
   drawMap(trailSvg, S.roots, { current: S.cur, onPick: n => { location.hash = exploreHash(nodePath(n)); } });
+}
+// Breadcrumb: the exact chain, every earlier step is a link back to it.
+function renderCrumbs() {
+  const last = S.history.length - 1;
+  crumbBox.setAttribute('aria-label', t('crumbs'));
+  crumbBox.replaceChildren(el('ol', {}, S.history.map((title, i) => el('li', {},
+    i === last ? el('span', { 'aria-current': 'page', text: title })
+      : el('a', { href: exploreHash(S.history.slice(0, i + 1)), text: title })))));
+}
+// Keep the address bar in step with the chain (replaceState: no hashchange, no reload loop).
+function syncHash() {
+  const h = exploreHash(S.history);
+  if (location.hash !== h) history.replaceState(null, '', h);
+  S.lastExplore = h;
+  applyStatic();
 }
 function trailBand() {
   const copyBtn = el('button', { class: 'btn', type: 'button', text: t('copyTrail') });
-  copyBtn.addEventListener('click', () => copyText(nodePath(S.cur).join(' → ') + '\n' + location.href, copyBtn));
-  const clearBtn = el('button', { class: 'btn', type: 'button', text: t('clearTrail'), onclick: () => {
-    const n = S.cur; n.parent = null; n.kids = []; S.roots = [n];
-    history.replaceState(null, '', exploreHash([n.title])); S.lastExplore = location.hash; drawTrail();
+  copyBtn.addEventListener('click', () => copyText(S.history.join(' → ') + '\n' + location.href, copyBtn));
+  const clearBtn = S.hunt ? null : el('button', { class: 'btn', type: 'button', text: t('clearTrail'), onclick: () => {
+    const n = S.cur; n.parent = null; n.kids = []; S.roots = [n]; S.history = [n.title];
+    syncHash(); renderCrumbs(); drawTrail();
   } });
+  const save = saveButton('saveTrail', () => ({ lang, kind: 'trail', path: S.history.slice() }));
   return el('section', { class: 'trail', 'aria-label': t('trail') },
-    el('div', { class: 'trailhead' }, el('h2', { text: t('trail') }), el('div', { class: 'row' }, copyBtn, clearBtn)),
-    trailWrap);
+    el('div', { class: 'trailhead' }, el('h2', { text: t('trail') }), el('div', { class: 'row' }, huntToggle(), save, copyBtn, clearBtn)),
+    crumbBox, trailWrap);
 }
 function skeleton() {
   return el('div', { class: 'explore' },
     el('div', { class: 'concept' }, el('div', {}, el('div', { class: 'sk', style: 'height:44px;width:60%' }), el('div', { class: 'sk', style: 'height:16px;margin-top:20px' }), el('div', { class: 'sk', style: 'height:16px;margin-top:10px;width:90%' }), el('div', { class: 'sk', style: 'height:16px;margin-top:10px;width:75%' })), el('div', { class: 'sk', style: 'height:220px' })),
     el('div', { class: 'cards' }, Array.from({ length: CARD_COUNT }, () => el('div', { class: 'sk', style: 'height:200px' }))));
 }
-async function showConcept(node) {
+
+/* loadTopic(title): the one entry point for showing a concept.
+   1. Path tracking: pushes the topic onto S.history and re-renders the breadcrumb and metro map.
+   2. Path Hunt: if the chain started at the hunt's start and this topic is its target, shows "Path Found!".
+   3. Loading skeletons: the page is drawn as pulsing placeholders while fetch() runs.
+   4. URL hash sync: the hash is rewritten so a copied link reopens this exact topic (and chain). */
+async function loadTopic(title) {
   const tok = ++navTok;
+  setMode('explore');
+  // 1) path tracking
+  if (S.history[S.history.length - 1] !== title) S.history.push(title);
+  S.cur = treeNode(S.history);
+  // 4) hash sync
+  syncHash();
+  // 3) skeleton
   const body = el('div', { class: 'explore' }, skeleton());
   mount(el('div', { class: 'band explore' },
-    el('div', { class: 'topbar' }, trailBand(), searchForm(true)),
+    el('div', { class: 'topbar' + (S.hunt ? ' solo' : '') }, trailBand(), S.hunt ? null : searchForm(true)),
+    S.hunt ? huntBanner() : null,
     body));
-  drawTrail();
+  renderCrumbs(); drawTrail();
   try {
-    const lead = await leadLinks(node.title);
+    const lead = await leadLinks(title);
     if (tok !== navTok) return;
-    if (lead.title !== node.title) {
-      node.title = lead.title;
-      history.replaceState(null, '', exploreHash(nodePath(node))); S.lastExplore = location.hash; applyStatic(); drawTrail();
+    if (lead.title !== title) {            // redirect or different spelling: keep the canonical title everywhere
+      if (S.hunt && S.history.length === 1 && S.hunt.start === title) S.hunt.start = lead.title;
+      S.history[S.history.length - 1] = lead.title;
+      S.cur.title = lead.title;
+      syncHash(); renderCrumbs(); drawTrail();
     }
     const cand = lead.links.slice(0, 19);
     const get = await summaries([lead.title, ...cand]);
@@ -552,11 +822,14 @@ async function showConcept(node) {
       seen.add(p.title); cards.push(p);
       if (cards.length >= CARD_COUNT && !isDisambig(main)) break;
     }
-    body.replaceChildren(conceptCard(main), relatedSection(node, cards, isDisambig(main)));
-    document.title = main.title + ' · ' + t('appName');
+    // 2) challenge check
+    const found = huntReached(lead.title);
+    body.replaceChildren(found ? foundPanel() : el('span'), conceptCard(main), relatedSection(S.cur, cards, isDisambig(main)), allLinksBox(lead.title));
+    document.title = (found ? t('found') + ' · ' : '') + main.title + ' · ' + t('appName');
+    if (found) body.firstChild.focus();
   } catch (e) {
     if (tok !== navTok) return;
-    body.replaceChildren(errorBox(e, () => showConcept(node), node.title));
+    body.replaceChildren(errorBox(e, () => loadTopic(title), title));
   }
 }
 function conceptCard(p) {
@@ -585,11 +858,277 @@ function relatedSection(node, cards, dis) {
   if (!cards.length) { sec.append(el('p', { class: 'muted', text: t('relatedNone') })); return sec; }
   sec.append(el('div', { class: 'cards' }, cards.map(p => {
     const img = safeImg(p.thumbnail && p.thumbnail.source);
-    return el('button', { class: 'card', type: 'button', onclick: () => { location.hash = exploreHash([...nodePath(node), p.title]); } },
+    const isTarget = S.hunt && p.title === S.hunt.target;
+    return el('button', { class: 'card' + (isTarget ? ' target' : ''), type: 'button', onclick: () => { location.hash = exploreHash([...nodePath(node), p.title]); } },
       el('div', { class: 'ph' }, img ? el('img', { src: img, alt: '', loading: 'lazy', referrerpolicy: 'no-referrer' }) : placeholderIcon()),
       el('div', { class: 'tx' }, el('h3', { text: p.title }), el('p', { text: p.description || clip(p.extract, dis ? 90 : 120) })));
   })));
   return sec;
+}
+
+// Every link on the page, behind a toggle, fetched only when opened. Handy for long hunts.
+function allLinksBox(title) {
+  const chain = S.history.slice();
+  const box = el('details', { class: 'alllinks' }, el('summary', { text: t('allHere') }));
+  let loaded = false;
+  box.addEventListener('toggle', async () => {
+    if (!box.open || loaded) return;
+    loaded = true;
+    const inner = el('div', { class: 'links' }, el('div', { class: 'sk', style: 'height:80px' }));
+    box.append(inner);
+    try {
+      const links = await allLinks(title);
+      const input = el('input', { type: 'search', placeholder: t('filterPh'), 'aria-label': t('filterPh') });
+      const count = el('span', { class: 'small' });
+      const list = el('div', { class: 'chips' });
+      let shown = 150;
+      const more = el('button', { class: 'btn', type: 'button', text: t('showMore') });
+      const hot = S.hunt ? S.hunt.target : null;
+      const fill = () => {
+        const q = input.value.toLocaleLowerCase(lang);
+        const hits = q ? links.filter(n => n.toLocaleLowerCase(lang).includes(q)) : links;
+        count.textContent = t('nLinks', { n: hits.length });
+        list.replaceChildren(...hits.slice(0, shown).map(n => el('a', { class: 'lk' + (n === hot ? ' hot' : ''), href: exploreHash([...chain, n]), text: n })));
+        if (!hits.length) list.append(el('p', { class: 'muted', text: links.length ? t('noMatch') : t('relatedNone') }));
+        more.hidden = hits.length <= shown;
+      };
+      input.addEventListener('input', () => { shown = 150; fill(); });
+      more.addEventListener('click', () => { shown += 300; fill(); });
+      inner.replaceChildren(el('div', { class: 'row', style: 'justify-content:space-between' }, input, count), list, more);
+      fill();
+    } catch (e) { loaded = false; inner.replaceChildren(errorBox(e, () => { box.open = false; box.open = true; }, title)); }
+  });
+  return box;
+}
+
+/* ---------- Rota Avı (Path Hunt) ---------- */
+function huntToggle() {
+  const on = !!S.hunt;
+  const b = el('button', { class: 'btn' + (on ? ' on' : ' yel'), type: 'button', 'aria-pressed': String(on), text: t(on ? 'huntStop' : 'huntStart') });
+  b.addEventListener('click', () => on ? stopHunt() : startHunt(b));
+  return b;
+}
+// Pick two different concepts from CURATED, check both exist (and aren't disambiguation pages) in this language.
+async function startHunt(btn) {
+  const label = btn ? btn.textContent : '';
+  if (btn) { btn.disabled = true; btn.textContent = t('huntPicking'); }
+  try {
+    const L = lang;
+    for (let attempt = 0; attempt < 6; attempt++) {
+      const i = Math.floor(Math.random() * CURATED.length);
+      let j = Math.floor(Math.random() * (CURATED.length - 1));
+      if (j >= i) j += 1;
+      const a = CURATED[i][L], b = CURATED[j][L];
+      const get = await summaries([a, b], L);
+      const pa = get(a), pb = get(b);
+      if (!pa || !pb || isDisambig(pa) || isDisambig(pb) || pa.title === pb.title) continue;
+      S.hunt = null;                      // openHunt sets it from the hash, with a fresh timer
+      location.hash = `#av/${L}/${enc([pa.title, pb.title])}/${enc([pa.title])}`;
+      return;
+    }
+    throw new ApiError('pair');
+  } catch (e) {
+    if (btn) { btn.textContent = e.kind === 'rate' ? t('rateErr') : t('huntFail'); setTimeout(() => { btn.textContent = label; btn.disabled = false; }, 2200); }
+    return;
+  }
+}
+function stopHunt() {
+  const chain = S.history.slice();
+  S.hunt = null;
+  location.hash = chain.length ? exploreHash(chain) : '#';
+}
+const huntKey = h => `kg_hunt_${h.L}_${h.start}|${h.target}`;
+function huntReached(title) {
+  const h = S.hunt;
+  if (!h || title !== h.target || S.history[0] !== h.start) return false;
+  const clicks = S.history.length - 1;
+  const best = Number(store.get(huntKey(h), 0)) || 0;
+  if (!best || clicks < best) store.set(huntKey(h), clicks);
+  return true;
+}
+function fmtTime(ms) {
+  const s = Math.max(1, Math.round(ms / 1000)), m = Math.floor(s / 60);
+  return m ? `${m}:${String(s % 60).padStart(2, '0')}` : s + (lang === 'tr' ? ' sn' : ' s');
+}
+function huntBanner() {
+  const h = S.hunt;
+  const clicks = Math.max(0, S.history.length - 1);
+  const best = Number(store.get(huntKey(h), 0)) || 0;
+  const tImg = el('div', { class: 'ph' }, placeholderIcon());
+  const tDesc = el('p', { class: 'small' });
+  const newBtn = el('button', { class: 'btn', type: 'button', text: t('huntNew') });
+  newBtn.addEventListener('click', () => startHunt(newBtn));
+  const box = el('section', { class: 'hunt', 'aria-label': t('huntName') },
+    el('div', { class: 'huntpair' },
+      el('div', {}, el('span', { class: 'small', text: t('start') }), el('b', { text: h.start })),
+      el('span', { class: 'arrow', 'aria-hidden': 'true', text: '→' }),
+      el('div', { class: 'tgt' }, tImg, el('div', {}, el('span', { class: 'small', text: t('target') }), el('b', { text: h.target }), tDesc))),
+    el('p', { class: 'small', text: t('huntIntro', { a: h.start, b: h.target }) }),
+    el('div', { class: 'row' },
+      el('span', { class: 'pill', text: t('huntSoFar', { n: clicks }) }),
+      best ? el('span', { class: 'pill', text: t('huntBest', { n: best }) }) : null,
+      clicks ? el('a', { class: 'btn', href: exploreHash([h.start]), text: t('backToStart') }) : null,
+      newBtn));
+  // Target picture and short description (cached after startHunt). Also fixes a hand-typed target to its canonical title.
+  summaries([h.target]).then(get => {
+    const p = get(h.target);
+    if (!p || S.hunt !== h) return;
+    if (p.title !== h.target) h.target = p.title;
+    const img = safeImg(p.thumbnail && p.thumbnail.source);
+    if (img) tImg.replaceChildren(el('img', { src: img, alt: '', referrerpolicy: 'no-referrer' }));
+    tDesc.textContent = clip(p.description || p.extract, 110);
+  }).catch(() => {});
+  return box;
+}
+function foundPanel() {
+  const h = S.hunt, chain = S.history.slice(), clicks = chain.length - 1;
+  const copyBtn = el('button', { class: 'btn', type: 'button', text: t('copyPath') });
+  copyBtn.addEventListener('click', () => copyText(`${t('found')} ${chain.join(' → ')} (${t('clicksN', { n: clicks })})\n${location.href}`, copyBtn));
+  const newBtn = el('button', { class: 'btn solid', type: 'button', text: t('huntNew') });
+  newBtn.addEventListener('click', () => startHunt(newBtn));
+  const save = saveButton('savePath', () => ({ lang: h.L, kind: 'hunt', path: chain, start_title: h.start, target_title: h.target }));
+  return el('div', { class: 'result found', role: 'status', tabindex: '-1' },
+    el('h2', { text: t('found') }),
+    el('p', { text: t('foundText', { a: h.start, b: h.target, n: clicks }) }),
+    el('ol', { class: 'chain', 'aria-label': t('route') }, chain.map((x, i) => el('li', { class: i === 0 ? 'first' : i === clicks ? 'last' : '' }, el('span', { text: x })))),
+    h.t0 ? el('p', { class: 'small', style: 'color:#fff', text: t('foundTime', { t: fmtTime(Date.now() - h.t0) }) }) : null,
+    el('div', { class: 'row' }, newBtn, save, copyBtn,
+      el('button', { class: 'btn', type: 'button', text: t('keepExploring'), onclick: stopHunt })));
+}
+
+/* ---------- hesap sayfası ---------- */
+// After email confirmation or a password reset link, Supabase sends the user back with tokens in the hash.
+function consumeAuthHash() {
+  const raw = location.hash.slice(1);
+  if (!/(^|&)(access_token|error|error_description)=/.test(raw)) return false;
+  const q = new URLSearchParams(raw);
+  history.replaceState(null, '', location.pathname + location.search + '#hesap');
+  setMode('account');
+  if (!q.get('access_token')) { S.flash = q.get('error_description') || t('authErr'); showAccount(); return true; }
+  mount(el('section', { class: 'band' }, el('p', { class: 'muted', text: t('loading') }), el('div', { class: 'sk', style: 'height:120px' })));
+  const d = { access_token: q.get('access_token'), refresh_token: q.get('refresh_token'), expires_at: q.get('expires_at'), expires_in: q.get('expires_in') };
+  authReq('user', null, d.access_token, 'GET')
+    .then(u => { auth.save(toSession({ ...d, user: u })); S.recovery = q.get('type') === 'recovery'; S.flash = S.recovery ? null : t('welcome'); })
+    .catch(() => { S.flash = t('authErr'); })
+    .finally(() => { if (S.mode === 'account') showAccount(); });
+  return true;
+}
+function field(id, label, attrs) {
+  return el('div', { class: 'field' }, el('label', { for: id, text: label }), el('input', { id, ...attrs }));
+}
+function showAccount() {
+  setMode('account'); navTok++;
+  S.hunt = null;
+  const flash = S.flash; S.flash = null;
+  const note = flash ? el('p', { class: 'badge', role: 'status', text: flash }) : null;
+  if (!auth.user) return mount(el('section', { class: 'band acct' }, el('div', { class: 'acctgrid' },
+    el('div', {}, note, el('h1', { text: t('acctTitle') }), el('p', { class: 'lead', text: t('acctText') }),
+      el('ul', { class: 'perks' }, ['perk1', 'perk2', 'perk3'].map(k => el('li', { text: t(k) })))),
+    authCard())));
+  const out = el('button', { class: 'btn', type: 'button', text: t('signOut') });
+  out.addEventListener('click', async () => {
+    out.disabled = true;
+    const tok = await accessToken();
+    if (tok) await authReq('logout', null, tok).catch(() => {});
+    auth.save(null); S.recovery = false; showAccount();
+  });
+  const list = el('ol', { class: 'savedlist' });
+  const listNote = el('p', { class: 'small', text: t('loading') });
+  mount(el('section', { class: 'band acct' },
+    note,
+    el('div', { class: 'row', style: 'justify-content:space-between' },
+      el('div', {}, el('h1', { text: t('account') }), el('p', { class: 'muted', text: t('signedInAs', { e: auth.user.email }) })), out),
+    S.recovery ? newPasswordForm() : null,
+    el('section', { class: 'saved', 'aria-label': t('saved') }, el('h2', { text: t('saved') }), listNote, list)));
+  const tok = navTok;
+  const fill = async () => {
+    try {
+      const rows = await savedTrails();
+      if (tok !== navTok) return;
+      listNote.textContent = rows.length ? '' : t('savedEmpty'); listNote.hidden = rows.length > 0;
+      list.replaceChildren(...rows.map(r => {
+        const path = Array.isArray(r.path) ? r.path.map(String) : [];
+        const L = STR[r.lang] ? r.lang : lang;
+        const del = el('button', { class: 'btn', type: 'button', text: t('del') });
+        del.addEventListener('click', async () => {
+          del.disabled = true;
+          try { await deleteTrailRow(r.id); fill(); } catch (e) { del.disabled = false; del.textContent = t('saveFail'); }
+        });
+        const when = new Date(r.created_at);
+        return el('li', {},
+          el('div', {},
+            el('span', { class: 'badge' + (r.kind === 'hunt' ? ' blue' : ''), text: t(r.kind === 'hunt' ? 'kindHunt' : 'kindTrail') + ' · ' + L.toUpperCase() }),
+            el('p', { class: 'chaintext', text: path.join(' → ') }),
+            el('p', { class: 'small', text: (isNaN(when) ? '' : when.toLocaleDateString(lang) + ' · ') + t('clicksN', { n: Number(r.clicks) || 0 }) })),
+          el('div', { class: 'row' }, el('a', { class: 'btn', href: '#kesif/' + L + '/' + enc(path), text: t('open') }), del));
+      }));
+    } catch (e) {
+      if (tok !== navTok) return;
+      if (e.kind === 'noauth') { S.flash = t('sessionGone'); showAccount(); return; }
+      listNote.hidden = false; listNote.textContent = t('savedErr');
+    }
+  };
+  fill();
+}
+function authCard() {
+  let modeUp = false, forgot = false;
+  const card = el('div', { class: 'authcard' });
+  const draw = () => {
+    const tabs = el('div', { class: 'modesw', role: 'group' },
+      el('button', { type: 'button', 'aria-pressed': String(!modeUp), text: t('signIn'), onclick: () => { modeUp = false; forgot = false; draw(); } }),
+      el('button', { type: 'button', 'aria-pressed': String(modeUp), text: t('signUp'), onclick: () => { modeUp = true; forgot = false; draw(); } }));
+    const msg = el('p', { class: 'subnote', 'aria-live': 'polite' });
+    const email = field('authEmail', t('email'), { type: 'email', autocomplete: 'email', required: true, maxlength: '254' });
+    const pw = forgot ? null : field('authPw', t('password'), { type: 'password', autocomplete: modeUp ? 'new-password' : 'current-password', required: true, minlength: '8', maxlength: '72' });
+    const btn = el('button', { class: 'btn red', type: 'submit', text: forgot ? t('sendReset') : t(modeUp ? 'signUp' : 'signIn') });
+    const form = el('form', { class: 'authform', novalidate: true }, email, pw, modeUp && pw ? el('p', { class: 'small', text: t('pwHint') }) : null, btn, msg);
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const em = form.querySelector('#authEmail').value.trim();
+      const pv = pw ? form.querySelector('#authPw').value : '';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { msg.textContent = t('authErrEmail'); return; }
+      if (pw && pv.length < 8) { msg.textContent = t('authErrWeak'); return; }
+      btn.disabled = true; msg.textContent = t('loading');
+      try {
+        if (forgot) {
+          await authReq('recover?redirect_to=' + encodeURIComponent(authRedirect()), { email: em });
+          msg.textContent = t('resetSent', { e: em });
+        } else if (modeUp) {
+          const d = await authReq('signup?redirect_to=' + encodeURIComponent(authRedirect()), { email: em, password: pv, data: { app: 'kavram-gezgini' } });
+          const s = toSession(d);
+          if (s) { auth.save(s); S.flash = t('welcome'); showAccount(); return; }
+          msg.textContent = t('checkMail', { e: em });
+        } else {
+          auth.save(toSession(await authReq('token?grant_type=password', { email: em, password: pv })));
+          S.flash = t('welcome'); showAccount(); return;
+        }
+      } catch (err) { msg.textContent = authMessage(err); }
+      btn.disabled = false;
+    });
+    const forgotBtn = !modeUp && !forgot ? el('button', { class: 'linkbtn', type: 'button', text: t('forgot'), onclick: () => { forgot = true; draw(); } }) : null;
+    card.replaceChildren(tabs, form, forgotBtn);
+  };
+  draw();
+  return card;
+}
+function newPasswordForm() {
+  const msg = el('p', { class: 'subnote', 'aria-live': 'polite' });
+  const pw = field('newPw', t('newPw'), { type: 'password', autocomplete: 'new-password', minlength: '8', maxlength: '72', required: true });
+  const btn = el('button', { class: 'btn red', type: 'submit', text: t('savePw') });
+  const form = el('form', { class: 'authform authcard', novalidate: true }, el('h2', { text: t('newPw') }), pw, el('p', { class: 'small', text: t('pwHint') }), btn, msg);
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const v = form.querySelector('#newPw').value;
+    if (v.length < 8) { msg.textContent = t('authErrWeak'); return; }
+    btn.disabled = true;
+    try {
+      const tok = await accessToken();
+      if (!tok) throw new ApiError('noauth');
+      await authReq('user', { password: v }, tok, 'PUT');
+      S.recovery = false; form.replaceChildren(el('p', { class: 'subnote', text: t('pwSaved') }));
+    } catch (err) { btn.disabled = false; msg.textContent = err.kind === 'noauth' ? t('sessionGone') : authMessage(err); }
+  });
+  return form;
 }
 
 /* ---------- 4-Click Challenge ---------- */
@@ -869,6 +1408,7 @@ function boardBox(day, reveal) {
 }
 
 /* ---------- boot ---------- */
+auth.load();
 setLang(lang, false);
 applyStatic();
 route();
