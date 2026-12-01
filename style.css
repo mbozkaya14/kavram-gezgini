@@ -138,6 +138,21 @@ button{font:inherit;color:inherit}
 .result .btn{border-color:#fff;background:transparent;color:#fff}
 .result .btn.solid{background:#fff;color:var(--ink)}
 .hintbox{background:var(--panel);border-radius:14px;padding:14px 16px;display:grid;gap:10px}
+.modesw{display:inline-flex;flex-wrap:wrap;gap:4px;margin-top:14px;border:1.5px solid var(--line);border-radius:12px;padding:4px}
+.modesw a{padding:8px 14px;border-radius:9px;color:var(--ink);text-decoration:none;font-weight:700;min-height:40px;display:flex;align-items:center}
+.modesw a[aria-current=page]{background:var(--blue);color:#fff}
+.board{border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:8px}
+.boardlist{list-style:none;margin:0;padding:0;display:grid}
+.boardlist li{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line)}
+.boardlist li:first-child{border-top:0}
+.boardlist .rk{font-weight:800;color:var(--blue);font-variant-numeric:tabular-nums}
+.boardlist .nk{display:grid;gap:2px}
+.boardlist .rt{font-size:13px;color:var(--mute);overflow-wrap:anywhere}
+.boardlist .ck{font-size:14px;color:var(--mute);white-space:nowrap}
+.subform{display:grid;gap:8px;background:rgba(255,255,255,.14);border-radius:12px;padding:14px}
+.subform label{font-weight:700}
+.subform input{font:inherit;font-size:16px;min-height:46px;padding:8px 14px;border:2px solid #fff;border-radius:10px;background:#fff;color:#121722;flex:1 1 200px}
+.subnote{margin:0;font-weight:700}
 .foot{border-top:1.5px solid var(--line);padding:18px max(4vw,16px);font-size:14px;color:var(--mute)}
 .foot p{max-width:1280px;margin:0 auto}
 
@@ -159,4 +174,6 @@ button{font:inherit;color:inherit}
   .card{flex-direction:row}
   .card .ph{aspect-ratio:auto;width:96px;flex:none}
   .here .hd img{width:72px;height:72px}
+  .modesw{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .modesw a{justify-content:center;text-align:center;padding:8px 6px;font-size:14.5px;line-height:1.2}
 }

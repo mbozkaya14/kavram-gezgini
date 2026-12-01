@@ -6,7 +6,12 @@
 /* ---------- settings ---------- */
 const CLICK_LIMIT = 4;            // hard limit for the challenge
 const CARD_COUNT = 8;             // linked-concept cards in explore mode
-const API_AGENT = 'KavramGezgini/1.0 (educational project; GitHub Pages)';
+const SITE_URL = 'https://mbozkaya14.github.io/kavram-gezgini/';
+const API_AGENT = 'KavramGezgini/1.0 (' + SITE_URL + ')';
+// Supabase: günün meydan okuması ve skor tablosu. Publishable anahtar herkese açıktır;
+// RLS kuralları tarayıcıya yalnızca okuma izni verir, skorları Edge Function doğrulayıp yazar.
+const SUPABASE_URL = 'https://xstmadrbpbomkuiopxmu.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_JPHOwMKG1zz236gARWMXPQ_wqaHncYm';
 
 /* ---------- interface text ---------- */
 const STR = {
@@ -29,7 +34,7 @@ const STR = {
     retry: 'Tekrar dene', home: 'Ana sayfaya dön',
     langMissing: 'Bu kavramın İngilizce karşılığı yok; ana sayfaya dönüldü.',
     credit: 'Metin ve görseller Wikipedia’dan, CC BY-SA lisansıyla.',
-    creditApi: 'Veriler her tıklamada Wikipedia API’sinden canlı çekilir; anahtar ya da sunucu yok.',
+    creditApi: 'Kavramlar her tıklamada Wikipedia API’sinden canlı gelir; günün meydan okuması ve skorlar Supabase’te tutulur.',
     gameIntro: 'Başlangıçtan hedefe en fazla {n} tıkla ulaş. Yalnızca sayfadaki gerçek bağlantıları kullanabilirsin.',
     start: 'Başlangıç', target: 'Hedef', click: '{n}. tık', left: 'Kalan tık', here: 'Şu an buradasın',
     leadLinks: 'Girişte geçen bağlantılar', allLinks: 'Tüm bağlantılar', filterPh: 'Bağlantılarda ara…',
@@ -39,7 +44,18 @@ const STR = {
     win: 'Başardın! {n} tıkta hedefe ulaştın.', lose: 'Tıkların bitti. Hedef “{t}” idi.',
     route: 'Rotan', exploreTarget: 'Hedefi keşfet', hintUsed: 'İpucu kullanıldı.',
     stats: 'Skorun', played: 'Oynanan', won: 'Kazanılan', streak: 'Seri', best: 'En az tık',
-    pairLoading: 'Rastgele iki kavram seçiliyor…', pairFail: 'Uygun bir çift bulunamadı. Tekrar dene.'
+    pairLoading: 'Rastgele iki kavram seçiliyor…', pairFail: 'Uygun bir çift bulunamadı. Tekrar dene.',
+    modeRandom: 'Rastgele tur', modeDaily: 'Günün meydan okuması',
+    dailyIntro: 'Bugün herkes aynı çifti oynuyor. Tek hakkın var: en fazla {n} tıkla hedefe ulaş, takma adınla skor tablosuna gir.',
+    dailyLoading: 'Günün çifti getiriliyor…', dailyErr: 'Günün meydan okuması şu an yüklenemedi. Rastgele bir tur oynayabilirsin.',
+    dailyDone: 'Bugünün meydan okumasını oynadın. Yarın yeni bir çift var.', playRandom: 'Rastgele tur oyna',
+    board: 'Bugünün skor tablosu', boardEmpty: 'Henüz kimse skor göndermedi. İlk sen ol!', boardErr: 'Skor tablosu yüklenemedi.',
+    routeHidden: 'Rotalar, bugünkü turunu bitirince görünür.', clicksN: '{n} tık', hintTag: 'ipucu',
+    nickLabel: 'Takma adın', nickPh: 'ör. Gezgin_34', submit: 'Skoru gönder', submitting: 'Rotan Wikipedia’da doğrulanıyor…',
+    submitted: 'Skor tablosunda {n}. sıradasın!', errNickTaken: 'Bu takma ad bugün zaten kullanıldı. Başka bir ad dene.',
+    errNick: 'Takma ad 2–24 karakter olmalı; harf, rakam, boşluk ve _ . - kullanabilirsin.',
+    errStep: 'Rotan doğrulanamadı ({n}. adım). Sayfa bu arada değişmiş olabilir.', errSubmit: 'Skor gönderilemedi. Biraz sonra tekrar dene.',
+    shareDaily: 'Günün meydan okumasını paylaş'
   },
   en: {
     appName: 'Concept Explorer', tabExplore: 'Explore', tabGame: '4-Click Challenge', tabGameShort: '4 Clicks',
@@ -60,7 +76,7 @@ const STR = {
     retry: 'Try again', home: 'Back to home',
     langMissing: 'This concept has no Turkish article, so you’re back on the home page.',
     credit: 'Text and images from Wikipedia, under CC BY-SA.',
-    creditApi: 'Data is fetched live from the Wikipedia API on every click; no key, no server.',
+    creditApi: 'Concepts come live from the Wikipedia API on every click; today’s challenge and scores are kept in Supabase.',
     gameIntro: 'Get from the start to the target in at most {n} clicks, using only the real links on each page.',
     start: 'Start', target: 'Target', click: 'Click {n}', left: 'Clicks left', here: 'You are here',
     leadLinks: 'Links in the introduction', allLinks: 'All links', filterPh: 'Filter links…',
@@ -70,7 +86,18 @@ const STR = {
     win: 'You made it in {n} clicks!', lose: 'Out of clicks. The target was “{t}”.',
     route: 'Your route', exploreTarget: 'Explore the target', hintUsed: 'Hint used.',
     stats: 'Your record', played: 'Played', won: 'Won', streak: 'Streak', best: 'Fewest clicks',
-    pairLoading: 'Picking two random concepts…', pairFail: 'Couldn’t find a usable pair. Try again.'
+    pairLoading: 'Picking two random concepts…', pairFail: 'Couldn’t find a usable pair. Try again.',
+    modeRandom: 'Random round', modeDaily: 'Today’s challenge',
+    dailyIntro: 'Everyone plays the same pair today. You get one try: reach the target in at most {n} clicks and put your nickname on the leaderboard.',
+    dailyLoading: 'Fetching today’s pair…', dailyErr: 'Today’s challenge couldn’t load right now. You can play a random round instead.',
+    dailyDone: 'You’ve played today’s challenge. A new pair comes tomorrow.', playRandom: 'Play a random round',
+    board: 'Today’s leaderboard', boardEmpty: 'No scores yet. Be the first!', boardErr: 'The leaderboard couldn’t load.',
+    routeHidden: 'Routes appear once you finish today’s round.', clicksN: '{n} clicks', hintTag: 'hint',
+    nickLabel: 'Your nickname', nickPh: 'e.g. Explorer_34', submit: 'Submit score', submitting: 'Checking your route on Wikipedia…',
+    submitted: 'You’re number {n} on the leaderboard!', errNickTaken: 'That nickname was already used today. Try another.',
+    errNick: 'Nicknames are 2–24 characters: letters, digits, spaces and _ . -',
+    errStep: 'Your route couldn’t be verified (step {n}). The page may have changed meanwhile.', errSubmit: 'Couldn’t submit the score. Try again shortly.',
+    shareDaily: 'Share today’s challenge'
   }
 };
 const EXAMPLES = {
@@ -239,6 +266,29 @@ async function backlinks(title, L = lang) {
   return (j.query.backlinks || []).map(b => b.title);
 }
 
+/* ---------- Supabase ---------- */
+async function fnCall(path, body) {
+  const res = await fetch(`${SUPABASE_URL}/functions/v1/kavram-gezgini/${path}`, {
+    method: body ? 'POST' : 'GET',
+    headers: body ? { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' } : { apikey: SUPABASE_KEY },
+    body: body ? JSON.stringify(body) : undefined
+  });
+  let data = {};
+  try { data = await res.json(); } catch (e) {}
+  if (!res.ok) { const err = new ApiError('fn', data.error); err.code = data.error; err.data = data; throw err; }
+  return data;
+}
+async function leaderboard(day, L = lang) {
+  const u = new URL(SUPABASE_URL + '/rest/v1/scores');
+  const q = { select: 'nickname,clicks,used_hint,path,created_at', lang: 'eq.' + L, mode: 'eq.daily', day: 'eq.' + day, order: 'clicks.asc,created_at.asc', limit: '20' };
+  for (const [k, v] of Object.entries(q)) u.searchParams.set(k, v);
+  const res = await fetch(u, { headers: { apikey: SUPABASE_KEY } });
+  if (!res.ok) throw new ApiError('net');
+  return res.json();
+}
+const dailyKey = (day, L = lang) => `kg_daily_${L}_${day}`;
+function dailyRecord(day, L = lang) { try { return JSON.parse(store.get(dailyKey(day, L), 'null')); } catch (e) { return null; } }
+
 /* ---------- shared pieces ---------- */
 const view = $('#view');
 let navTok = 0;
@@ -387,6 +437,7 @@ function route() {
   if (L && STR[L] && L !== lang) { setLang(L); if (m === 'kesif') { S.roots = []; S.cur = null; } }
   applyStatic();
   if (m === 'kesif' && list.length) return openPath(list);
+  if (m === 'gunluk') return startDaily();
   if (m === 'oyun') return startGame(list.length >= 2 ? list.slice(0, 2) : list.length === 1 ? [list[0], null] : null);
   showHome();
 }
@@ -397,7 +448,7 @@ async function switchLang(L) {
   if (L === lang) return;
   const old = lang, cur = S.mode === 'explore' && S.cur ? S.cur.title : null;
   setLang(L);
-  if (S.mode === 'game') { location.hash = '#oyun/' + L; return; }
+  if (S.mode === 'game') { location.hash = (S.game && S.game.daily ? '#gunluk/' : '#oyun/') + L; return; }
   if (!cur) { showHome(); return; }
   S.roots = []; S.cur = null;
   try {
@@ -551,11 +602,11 @@ const stats = {
     store.set('kg_played', s.played); store.set('kg_won', s.won); store.set('kg_streak', s.streak); store.set('kg_best', s.best);
   }
 };
-async function startGame(pair) {
+async function startGame(pair, opts = {}) {
   setMode('game');
   const tok = ++navTok;
-  const G = S.game = { lang, start: null, target: null, path: [], left: CLICK_LIMIT, state: 'loading', hint: null, links: [], lead: [], here: null, filter: '', shown: 150 };
-  mount(el('section', { class: 'band' }, gameHead(), el('p', { class: 'muted', text: t('pairLoading') }), el('div', { class: 'sk', style: 'height:110px' })));
+  const G = S.game = { lang, daily: opts.daily || null, start: null, target: null, path: [], left: CLICK_LIMIT, state: 'loading', hint: null, links: [], lead: [], here: null, filter: '', shown: 150 };
+  mount(el('section', { class: 'band' }, gameHead(), el('p', { class: 'muted', text: t(G.daily ? 'dailyLoading' : 'pairLoading') }), el('div', { class: 'sk', style: 'height:110px' })));
   try {
     let start = null, target = null;
     if (pair && pair[0] && pair[1]) {
@@ -576,7 +627,7 @@ async function startGame(pair) {
     }
     if (!start || !target || start.title === target.title) throw new ApiError('pair');
     G.start = start; G.target = target; G.path = [start.title];
-    history.replaceState(null, '', '#oyun/' + lang + '/' + encodeURIComponent(start.title) + '|' + encodeURIComponent(target.title));
+    history.replaceState(null, '', G.daily ? '#gunluk/' + lang : '#oyun/' + lang + '/' + encodeURIComponent(start.title) + '|' + encodeURIComponent(target.title));
     await enterPage(start.title, false, tok);
   } catch (e) {
     if (tok !== navTok) return;
@@ -596,6 +647,7 @@ async function enterPage(title, isClick, tok = navTok) {
     if (lead.title === G.target.title) { G.state = 'won'; stats.record(true, G.path.length - 1); }
     else if (G.left <= 0) { G.state = 'lost'; stats.record(false, CLICK_LIMIT); }
     else G.state = 'playing';
+    if (G.daily && (G.state === 'won' || G.state === 'lost')) store.set(dailyKey(G.daily.day), JSON.stringify({ state: G.state, path: G.path, hint: !!G.hint, rank: null }));
     renderGame();
   } catch (e) {
     if (tok !== navTok || G !== S.game) return;
@@ -606,12 +658,16 @@ async function enterPage(title, isClick, tok = navTok) {
 function gameHead() {
   const s = stats.read();
   const skipBtn = el('button', { class: 'btn', type: 'button', text: t('skip'), onclick: () => startGame(null) });
+  const daily = !!(S.game && S.game.daily);
+  const sw = el('nav', { class: 'modesw', 'aria-label': t('tabGame') },
+    el('a', { href: '#oyun/' + lang, text: t('modeRandom'), 'aria-current': daily ? null : 'page' }),
+    el('a', { href: '#gunluk/' + lang, text: t('modeDaily'), 'aria-current': daily ? 'page' : null }));
   return el('div', { class: 'ghead' },
-    el('div', {}, el('h1', { text: t('tabGame') }), el('p', { text: t('gameIntro', { n: CLICK_LIMIT }) })),
+    el('div', {}, el('h1', { text: t('tabGame') }), sw, el('p', { text: daily ? t('dailyIntro', { n: CLICK_LIMIT }) : t('gameIntro', { n: CLICK_LIMIT }) })),
     el('div', { class: 'row', style: 'gap:24px' },
       el('div', { class: 'stats', 'aria-label': t('stats') },
         [['played', s.played], ['won', s.won], ['streak', s.streak], ['best', s.best || '–']].map(([k, v]) => el('div', {}, el('b', { text: v }), el('span', { text: t(k) })))),
-      S.game && (S.game.state === 'playing' || S.game.state === 'loading') && S.game.target ? skipBtn : null));
+      S.game && !S.game.daily && (S.game.state === 'playing' || S.game.state === 'loading') && S.game.target ? skipBtn : null));
 }
 function routeStrip(G) {
   const items = [];
@@ -649,7 +705,7 @@ function renderGame(errNode) {
       el('div', {}, el('div', { class: 'small', text: t('here') }), el('h2', { text: G.here.title }), el('p', { class: 'ext', text: clip(G.here.description || G.here.extract, 220) }))));
     if (!over) main.append(linksPanel(G, busy));
   } else main.append(el('div', { class: 'sk', style: 'height:160px' }));
-  const side = el('aside', { class: 'side' }, leftN, targetCard(G), over ? null : hintBox(G));
+  const side = el('aside', { class: 'side' }, leftN, targetCard(G), over ? null : hintBox(G), G.daily ? boardBox(G.daily.day, over) : null);
   top.append(el('div', { class: 'ggrid' }, main, side));
   mount(top);
 }
@@ -710,8 +766,20 @@ function hintBox(G) {
 }
 function resultPanel(G) {
   const won = G.state === 'won';
-  const shareBtn = el('button', { class: 'btn', type: 'button', text: t('share') });
-  shareBtn.addEventListener('click', () => copyText(location.href, shareBtn));
+  const shareUrl = G.daily ? SITE_URL + '#gunluk/' + lang : location.href;
+  const shareBtn = el('button', { class: 'btn', type: 'button', text: t(G.daily ? 'shareDaily' : 'share') });
+  shareBtn.addEventListener('click', () => copyText(shareUrl, shareBtn));
+  if (G.daily) {
+    return el('div', { class: 'result' + (won ? '' : ' lost'), role: 'status' },
+      el('h2', { text: won ? t('win', { n: G.path.length - 1 }) : t('lose', { t: G.target.title }) }),
+      el('p', { text: t('route') + ': ' + G.path.join(' → ') + (won ? '' : ' ✕ ' + G.target.title) }),
+      G.hint ? el('p', { class: 'small', style: 'color:#fff', text: t('hintUsed') }) : null,
+      won ? submitForm(G) : null,
+      el('div', { class: 'row' },
+        el('a', { class: 'btn solid', href: '#oyun/' + lang, text: t('playRandom') }),
+        el('a', { class: 'btn', href: exploreHash([G.target.title]), text: t('exploreTarget') }),
+        shareBtn));
+  }
   return el('div', { class: 'result' + (won ? '' : ' lost'), role: 'status' },
     el('h2', { text: won ? t('win', { n: G.path.length - 1 }) : t('lose', { t: G.target.title }) }),
     el('p', { text: t('route') + ': ' + G.path.join(' → ') + (won ? '' : ' ✕ ' + G.target.title) }),
@@ -721,6 +789,83 @@ function resultPanel(G) {
       el('button', { class: 'btn', type: 'button', text: t('retryPair'), onclick: () => startGame([G.start.title, G.target.title]) }),
       el('a', { class: 'btn', href: exploreHash([G.target.title]), text: t('exploreTarget') }),
       shareBtn));
+}
+
+/* ---------- günün meydan okuması ---------- */
+async function startDaily() {
+  setMode('game');
+  const tok = ++navTok;
+  S.game = { lang, daily: {}, state: 'loading' };
+  mount(el('section', { class: 'band' }, gameHead(), el('p', { class: 'muted', text: t('dailyLoading') }), el('div', { class: 'sk', style: 'height:110px' })));
+  let pair;
+  try { pair = await fnCall('gunluk?lang=' + lang); }
+  catch (e) {
+    if (tok !== navTok) return;
+    mount(el('section', { class: 'band' }, gameHead(), el('div', { class: 'msg', role: 'alert' }, el('p', { text: t('dailyErr') }),
+      el('div', { class: 'row' }, el('button', { class: 'btn red', type: 'button', text: t('retry'), onclick: startDaily }), el('a', { class: 'btn', href: '#oyun/' + lang, text: t('playRandom') })))));
+    return;
+  }
+  if (tok !== navTok) return;
+  const rec = dailyRecord(pair.day);
+  if (rec && (rec.state === 'won' || rec.state === 'lost') && Array.isArray(rec.path)) return showDailyDone(pair, rec);
+  startGame([pair.start_title, pair.target_title], { daily: pair });
+}
+function showDailyDone(pair, rec) {
+  const G = S.game = { lang, daily: pair, start: { title: pair.start_title }, target: { title: pair.target_title }, path: rec.path.map(String), left: 0, state: rec.state, hint: rec.hint ? [] : null, links: [], lead: [], here: null, submitted: rec.rank || null };
+  mount(el('section', { class: 'band' }, gameHead(), routeStrip(G),
+    el('p', { class: 'badge', text: t('dailyDone') }),
+    resultPanel(G),
+    boardBox(pair.day, true)));
+}
+function submitForm(G) {
+  const rec = dailyRecord(G.daily.day) || {};
+  const done = G.submitted || rec.rank;
+  const msg = el('p', { class: 'subnote', 'aria-live': 'polite', text: done ? t('submitted', { n: done }) : '' });
+  if (done) return el('div', { class: 'subform' }, msg);
+  const input = el('input', { type: 'text', id: 'nick', maxlength: '24', autocomplete: 'nickname', placeholder: t('nickPh'), value: store.get('kg_nick', '') });
+  const btn = el('button', { class: 'btn solid', type: 'submit', text: t('submit') });
+  const form = el('form', { class: 'subform' },
+    el('label', { for: 'nick', text: t('nickLabel') }),
+    el('div', { class: 'row' }, input, btn), msg);
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const nickname = input.value.trim().replace(/\s+/g, ' ');
+    if (!/^[A-Za-z0-9çğıöşüÇĞİÖŞÜ _.-]{2,24}$/.test(nickname)) { msg.textContent = t('errNick'); input.focus(); return; }
+    btn.disabled = true; input.disabled = true; msg.textContent = t('submitting');
+    try {
+      const r = await fnCall('skor', { lang: G.lang, nickname, path: G.path, used_hint: !!G.hint });
+      store.set('kg_nick', nickname);
+      G.submitted = r.rank;
+      const cur = dailyRecord(G.daily.day) || { state: G.state, path: G.path, hint: !!G.hint };
+      cur.rank = r.rank; store.set(dailyKey(G.daily.day, G.lang), JSON.stringify(cur));
+      form.replaceChildren(el('p', { class: 'subnote', text: t('submitted', { n: r.rank }) }));
+      document.querySelectorAll('.board').forEach(b => b.dispatchEvent(new Event('refresh')));
+    } catch (err) {
+      btn.disabled = false; input.disabled = false;
+      msg.textContent = err.code === 'nickname_taken' ? t('errNickTaken') : err.code === 'bad_nickname' ? t('errNick')
+        : err.code === 'invalid_step' ? t('errStep', { n: err.data && err.data.step }) : t('errSubmit');
+    }
+  });
+  return form;
+}
+function boardBox(day, reveal) {
+  const list = el('ol', { class: 'boardlist' });
+  const note = el('p', { class: 'small', text: t('loading') });
+  const box = el('section', { class: 'board', 'aria-label': t('board') }, el('h3', { text: t('board') }), note, list);
+  const fill = async () => {
+    try {
+      const rows = await leaderboard(day);
+      note.textContent = rows.length ? (reveal ? '' : t('routeHidden')) : t('boardEmpty');
+      note.hidden = !note.textContent;
+      list.replaceChildren(...rows.map((r, i) => el('li', {},
+        el('span', { class: 'rk', text: String(i + 1) }),
+        el('span', { class: 'nk' }, el('b', { text: String(r.nickname) }), reveal && Array.isArray(r.path) ? el('span', { class: 'rt', text: r.path.map(String).join(' → ') }) : null),
+        el('span', { class: 'ck', text: t('clicksN', { n: Number(r.clicks) }) + (r.used_hint ? ' · ' + t('hintTag') : '') }))));
+    } catch (e) { note.hidden = false; note.textContent = t('boardErr'); }
+  };
+  box.addEventListener('refresh', fill);
+  fill();
+  return box;
 }
 
 /* ---------- boot ---------- */

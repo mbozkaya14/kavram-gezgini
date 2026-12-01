@@ -8,21 +8,27 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 const MAX_CLICKS = 4;
 const LANGS = ['tr', 'en'];
 const NICK_RE = /^[A-Za-z0-9çğıöşüÇĞİÖŞÜ _.-]{2,24}$/;
-// Wikimedia User-Agent kuralı: uygulama adı ve iletişim bilgisi. Siteniz yayına girince adresi güncelleyin.
-const USER_AGENT = 'KavramGezgini/1.0 (egitim projesi; https://xstmadrbpbomkuiopxmu.supabase.co)';
+// Wikimedia User-Agent kuralı: uygulama adı ve iletişim bilgisi (sitenin adresi).
+const USER_AGENT = 'KavramGezgini/1.0 (https://mbozkaya14.github.io/kavram-gezgini/)';
 
-const CORS = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'apikey, authorization, content-type, x-client-info',
-  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-};
+// Tarayıcıdan yalnızca bu adreslerden gelen istekler kabul edilir (CORS).
+// localhost ve 127.0.0.1 kendi bilgisayarınızda deneme yapabilmeniz için.
+const ALLOWED_ORIGINS = [/^https:\/\/mbozkaya14\.github\.io$/, /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/];
+function corsFor(origin: string | null): Record<string, string> {
+  const base = {
+    'Access-Control-Allow-Headers': 'apikey, authorization, content-type, x-client-info',
+    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+    'Vary': 'Origin',
+  };
+  return origin && ALLOWED_ORIGINS.some((re) => re.test(origin)) ? { ...base, 'Access-Control-Allow-Origin': origin } : base;
+}
 
 class HttpError extends Error {
   constructor(public status: number, public code: string, public extra: Record<string, unknown> = {}) { super(code); }
 }
 
-const json = (status: number, body: unknown) =>
-  new Response(JSON.stringify(body), { status, headers: { ...CORS, 'Content-Type': 'application/json; charset=utf-8' } });
+const json = (status: number, body: unknown, cors: Record<string, string>) =>
+  new Response(JSON.stringify(body), { status, headers: { ...cors, 'Content-Type': 'application/json; charset=utf-8' } });
 
 // Ortam değişkenlerindeki anahtarlar tek değer, JSON nesnesi ya da JSON dizisi olabilir.
 function keysFrom(name: string): string[] {
@@ -143,7 +149,8 @@ async function submitScore(body: unknown) {
 
 /* ---------- giriş noktası ---------- */
 Deno.serve(async (req) => {
-  if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
+  const cors = corsFor(req.headers.get('Origin'));
+  if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
   try {
     // Publishable anahtar herkese açıktır; bu kontrol yalnızca isteğin bu siteden geldiğini kabaca ayırt eder.
     // Asıl koruma: veritabanı kuralları ve rotanın Wikipedia'da doğrulanması.
@@ -156,19 +163,19 @@ Deno.serve(async (req) => {
     if (req.method === 'GET' && route === 'gunluk') {
       const lang = url.searchParams.get('lang') ?? 'tr';
       if (!LANGS.includes(lang)) throw new HttpError(400, 'bad_lang');
-      return json(200, await getDaily(lang));
+      return json(200, await getDaily(lang), cors);
     }
     if (req.method === 'POST' && route === 'skor') {
       const text = await req.text();
       if (text.length > 4000) throw new HttpError(413, 'too_large');
       let body: unknown;
       try { body = JSON.parse(text); } catch { throw new HttpError(400, 'bad_json'); }
-      return json(200, await submitScore(body));
+      return json(200, await submitScore(body), cors);
     }
     throw new HttpError(404, 'not_found');
   } catch (e) {
-    if (e instanceof HttpError) return json(e.status, { ok: false, error: e.code, ...e.extra });
+    if (e instanceof HttpError) return json(e.status, { ok: false, error: e.code, ...e.extra }, cors);
     console.error(e);
-    return json(500, { ok: false, error: 'server_error' });
+    return json(500, { ok: false, error: 'server_error' }, cors);
   }
 });
