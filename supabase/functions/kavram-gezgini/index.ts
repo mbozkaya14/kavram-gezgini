@@ -1,6 +1,9 @@
 // Kavram Gezgini sunucu fonksiyonu
 //   GET  /kavram-gezgini/gunluk?lang=tr   -> bugünün meydan okuma çifti (yoksa seçer ve kaydeder)
 //   POST /kavram-gezgini/skor             -> rotayı Wikipedia'da doğrular, doğruysa skoru kaydeder
+//   GET  /kavram-gezgini/sinif?code=ABC234             -> sınıfın adı, branşı, tık hakkı ve güncel turu
+//   GET  /kavram-gezgini/sinif-skorlar?code=..&round=.. -> o turun sınıf sıralaması
+//   POST /kavram-gezgini/sinif-skor                      -> öğrenci sonucunu Wikipedia'da doğrulayıp kaydeder
 // Veritabanına yalnızca bu fonksiyon yazar (secret key ile). Tarayıcı yalnızca okuyabilir (RLS).
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
@@ -210,6 +213,66 @@ async function submitScore(body: unknown) {
   return { ok: true, day: pair.day, clicks: mine.clicks, rank: (better.count ?? 0) + 1 };
 }
 
+/* ---------- sınıf modu ---------- */
+// Öğrencilerin hesabı yok: sınıfı koduyla bulur, sonucu rota doğrulandıktan sonra service_role ile yazarız.
+const CODE_RE = /^[A-HJKMNP-Z2-9]{6}$/;
+async function classByCode(rawCode: string) {
+  const code = String(rawCode ?? '').toUpperCase().replace(/\s+/g, '');
+  if (!CODE_RE.test(code)) throw new HttpError(404, 'class_not_found');
+  const c = await db.from('kg_classes').select('id, name, branch, lang, click_limit').eq('code', code).maybeSingle();
+  if (c.error) throw new HttpError(500, 'db_error');
+  if (!c.data) throw new HttpError(404, 'class_not_found');
+  const r = await db.from('kg_class_rounds').select('id, start_title, target_title, created_at')
+    .eq('class_id', c.data.id).order('created_at', { ascending: false }).order('id', { ascending: false }).limit(1).maybeSingle();
+  if (r.error) throw new HttpError(500, 'db_error');
+  return { code, cls: c.data, round: r.data };
+}
+async function getClass(code: string) {
+  const { cls, round } = await classByCode(code);
+  return { name: cls.name, branch: cls.branch, lang: cls.lang, click_limit: cls.click_limit,
+    round: round ? { id: round.id, start_title: round.start_title, target_title: round.target_title } : null };
+}
+async function classScores(code: string, roundId: number) {
+  const { cls } = await classByCode(code);
+  const r = await db.from('kg_class_rounds').select('id').eq('id', roundId).eq('class_id', cls.id).maybeSingle();
+  if (r.error) throw new HttpError(500, 'db_error');
+  if (!r.data) throw new HttpError(404, 'round_not_found');
+  const s = await db.from('kg_class_scores').select('nickname, clicks, won, used_hint, path, created_at').eq('round_id', roundId)
+    .order('won', { ascending: false }).order('clicks', { ascending: true }).order('created_at', { ascending: true }).limit(100);
+  if (s.error) throw new HttpError(500, 'db_error');
+  return s.data;
+}
+async function submitClassScore(body: unknown) {
+  const b = (body ?? {}) as Record<string, unknown>;
+  const nickname = String(b.nickname ?? '').trim().replace(/\s+/g, ' ');
+  const roundId = Number(b.round_id);
+  const path = b.path;
+  const used_hint = b.used_hint === true;
+  const { cls, round } = await classByCode(String(b.code ?? ''));
+  if (!round || round.id !== roundId) throw new HttpError(409, 'round_closed'); // yalnızca güncel tur sonuç kabul eder
+  if (!NICK_RE.test(nickname)) throw new HttpError(400, 'bad_nickname');
+  if (!Array.isArray(path) || path.length < 2 || path.length > cls.click_limit + 1 ||
+      !path.every((p) => typeof p === 'string' && p.length >= 1 && p.length <= 255)) throw new HttpError(400, 'bad_path');
+  if (path[0] !== round.start_title) throw new HttpError(422, 'wrong_pair');
+  const won = path[path.length - 1] === round.target_title;
+  if (!won && path.length !== cls.click_limit + 1) throw new HttpError(400, 'bad_path'); // kaybeden tüm haklarını kullanmış olmalı
+  for (let i = 0; i < path.length - 1; i++) {
+    if (!(await linksTo(cls.lang, path[i], path[i + 1]))) throw new HttpError(422, 'invalid_step', { step: i + 1, from: path[i], to: path[i + 1] });
+  }
+  const ins = await db.from('kg_class_scores').insert({ round_id: round.id, nickname, path, won, used_hint }).select('id, clicks, created_at').single();
+  if (ins.error) {
+    if (ins.error.code === '23505') throw new HttpError(409, 'nickname_taken');
+    throw new HttpError(500, 'db_error');
+  }
+  let rank: number | null = null;
+  if (won) {
+    const better = await db.from('kg_class_scores').select('id', { count: 'exact', head: true }).eq('round_id', round.id).eq('won', true)
+      .or(`clicks.lt.${ins.data.clicks},and(clicks.eq.${ins.data.clicks},created_at.lt.${ins.data.created_at})`);
+    rank = (better.count ?? 0) + 1;
+  }
+  return { ok: true, won, clicks: ins.data.clicks, rank };
+}
+
 /* ---------- giriş noktası ---------- */
 Deno.serve(async (req) => {
   const cors = corsFor(req.headers.get('Origin'));
@@ -228,12 +291,18 @@ Deno.serve(async (req) => {
       if (!LANGS.includes(lang)) throw new HttpError(400, 'bad_lang');
       return json(200, await getDaily(lang), cors);
     }
-    if (req.method === 'POST' && route === 'skor') {
+    if (req.method === 'GET' && route === 'sinif') return json(200, await getClass(url.searchParams.get('code') ?? ''), cors);
+    if (req.method === 'GET' && route === 'sinif-skorlar') {
+      const round = Number(url.searchParams.get('round'));
+      if (!Number.isSafeInteger(round) || round < 1) throw new HttpError(400, 'bad_round');
+      return json(200, await classScores(url.searchParams.get('code') ?? '', round), cors);
+    }
+    if (req.method === 'POST' && (route === 'skor' || route === 'sinif-skor')) {
       const text = await req.text();
       if (text.length > 4000) throw new HttpError(413, 'too_large');
       let body: unknown;
       try { body = JSON.parse(text); } catch { throw new HttpError(400, 'bad_json'); }
-      return json(200, await submitScore(body), cors);
+      return json(200, route === 'skor' ? await submitScore(body) : await submitClassScore(body), cors);
     }
     throw new HttpError(404, 'not_found');
   } catch (e) {

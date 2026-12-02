@@ -1,0 +1,12 @@
+{
+  "name": "kavram-gezgini-tests",
+  "private": true,
+  "description": "Kavram Gezgini tarayıcı testleri: sahte Wikipedia ve Supabase yanıtlarıyla gerçek Chromium'da çalışır.",
+  "scripts": {
+    "test": "node --test --test-concurrency=1",
+    "live": "node canli-wikipedia.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  }
+}

@@ -113,7 +113,32 @@ const STR = {
     undo: 'Son tıkı geri al ({n} hak)', undoText: 'Kolay modda yanlış bir tıkı geri alabilirsin; harcanan tık geri gelir.',
     shortTitle: 'En kısa yol', shortLoading: 'Daha kısa bir yol var mı diye bakılıyor…', shortYou: 'En kısa yollardan birini buldun ({n} tık).',
     shortCould: 'Bu çift {n} tıkta da çözülebiliyordu: {p}', shortNone: '2 tıkta giden bir yol bulunamadı; bu çift en az 3 tık istiyor olabilir.',
-    shortBoard: 'Bugünün en kısa rotası ({who}, {n} tık): {p}'
+    shortBoard: 'Bugünün en kısa rotası ({who}, {n} tık): {p}',
+    shareResult: 'Sonucu paylaş', shareTitleDaily: 'Kavram Gezgini · Günün meydan okuması #{n} ({d})', shareTitleClick: 'Kavram Gezgini · 4 Tık ({d})',
+    shareTitleHunt: 'Kavram Gezgini · Rota Avı', shareHuntLine: '🧭 {a} → {b}: {n} tık',
+    tagCls: 'Öğretmenler ve sınıflar', clsTitle: 'Sınıf modu', clsText: 'Öğretmen bir sınıf açar, branşını seçer ve bir tur başlatır. Öğrenciler sınıf koduyla, hesap açmadan aynı turu oynar; sonuçlar öğretmenin paneline düşer.',
+    clsCodeLabel: 'Sınıf kodu', clsCodePh: 'ör. K7M2QX', clsJoin: 'Sınıfa katıl', clsTeacherLink: 'Öğretmen paneli',
+    branch_ingilizce: 'İngilizce', branch_edebiyat: 'Türkçe / Edebiyat',
+    branchText_ingilizce: 'İngilizce Wikipedia’da gündelik kavramlar: aile, hava durumu, okul, yemek, ulaşım…', branchText_edebiyat: 'Türkçe Wikipedia’da yazarlar, şairler, eserler ve edebî dönemler.',
+    tpTitle: 'Öğretmen paneli', tpIntro: 'Bir sınıf açın, branşını seçin ve bir tur başlatın. Öğrenciler sınıf koduyla katılır; hesap açmaları ya da e-posta vermeleri gerekmez. Branş, başlangıç ve hedefin seçildiği kavram havuzunu belirler; öğrenciler aradaki bağlantılarda serbesttir.',
+    tpLogin: 'Sınıf açmak için giriş yapın. Öğrencilerin hesap açmasına gerek yok.',
+    tpNew: 'Yeni sınıf', tpName: 'Sınıfın adı', tpNamePh: 'ör. 9-A İngilizce', tpBranch: 'Branş', tpLimit: 'Tık hakkı', tpCreate: 'Sınıfı aç',
+    tpMine: 'Sınıflarım', tpNone: 'Henüz sınıfınız yok. Yukarıdan bir tane açın.', tpClicks: '{n} tık hakkı',
+    tpCode: 'Sınıf kodu', tpCodeHelp: 'Öğrenciler bu kodu Oyunlar ekranındaki “Sınıfa katıl” kutusuna yazar ya da şu bağlantıyı açar:', tpCopyLink: 'Bağlantıyı kopyala',
+    tpRound: 'Şu anki tur', tpNoRound: 'Henüz tur yok. Öğrenciler oynayabilsin diye bir tur başlatın.', tpNewRound: 'Yeni tur başlat',
+    tpAuto: 'Rastgele çift (branş listesinden)', tpManual: 'Çifti ben seçeyim', tpStartRound: 'Turu başlat',
+    tpRoundStarted: 'Yeni tur başladı. Öğrenciler sayfayı yenileyince yeni çifti görür.', tpRoundNote: 'Yeni tur başlayınca önceki tura artık sonuç gönderilemez.',
+    tpResults: 'Bu turun sonuçları', tpRefresh: 'Yenile', tpNoResults: 'Henüz kimse bitirmedi.', tpNick: 'Takma ad', tpResult: 'Sonuç', tpRoute: 'Rota',
+    tpWon: 'Ulaştı · {n} tık', tpLost: 'Ulaşamadı', tpDelete: 'Sınıfı sil', tpDeleteSure: 'Evet, tüm turlar ve sonuçlarla birlikte sil',
+    tpDeleteNote: 'Bu işlem geri alınamaz.', tpErr: 'İşlem tamamlanamadı. Biraz sonra tekrar deneyin.', tpLimitErr: 'En fazla 50 sınıf açabilirsiniz.',
+    tpPairErr: 'Bu kavramlardan biri Wikipedia’da bulunamadı; başka bir çift seçin.', tpSame: 'Başlangıç ve hedef farklı olmalı.', tpNameErr: 'Sınıfa 2–60 karakterlik bir ad verin.',
+    csJoinTitle: 'Sınıfa katıl', csCodeErr: 'Bu kodla bir sınıf bulunamadı. Kodu öğretmeninden kontrol et.', csNoRound: 'Öğretmenin henüz bir tur başlatmadı. Biraz sonra yenile.',
+    csRefresh: 'Yenile', csNick: 'Takma adın', csNickHelp: 'Sınıf listesinde bu adla görüneceksin. Gerçek adını yazmak zorunda değilsin.', csPlay: 'Oyna',
+    csIntro: '{b} · en fazla {n} tık', csSent: 'Sonucun öğretmenine gönderildi.', csSentRank: 'Sonucun gönderildi; sınıfta {n}. sıradasın.',
+    csSending: 'Sonuç gönderiliyor…', csSendErr: 'Sonuç gönderilemedi.', csRetrySend: 'Tekrar gönder', csResend: 'Bu adla gönder',
+    csRoundClosed: 'Öğretmenin bu arada yeni bir tur başlattı; bu sonuç kaydedilemedi.',
+    cancel: 'Vazgeç',
+    csDone: 'Bu turu zaten oynadın. Öğretmenin yeni bir tur başlatınca yeniden oynayabilirsin.', csBoard: 'Sınıf sıralaması', csBoardEmpty: 'Henüz kimse bitirmedi.'
   },
   en: {
     appName: 'Concept Explorer', tabExplore: 'Explore', tabGame: '4-Click Challenge', tabGameShort: '4 Clicks',
@@ -213,7 +238,32 @@ const STR = {
     undo: 'Undo last click ({n} left)', undoText: 'On Easy you can take back a wrong click; you get the move back.',
     shortTitle: 'Shortest path', shortLoading: 'Checking for a shorter path…', shortYou: 'You found one of the shortest paths ({n} clicks).',
     shortCould: 'This pair could be solved in {n} clicks: {p}', shortNone: 'No 2-click path turned up; this pair may need at least 3 clicks.',
-    shortBoard: 'Today’s shortest route ({who}, {n} clicks): {p}'
+    shortBoard: 'Today’s shortest route ({who}, {n} clicks): {p}',
+    shareResult: 'Share result', shareTitleDaily: 'Kavram Gezgini · Daily challenge #{n} ({d})', shareTitleClick: 'Kavram Gezgini · 4 Clicks ({d})',
+    shareTitleHunt: 'Kavram Gezgini · Path Hunt', shareHuntLine: '🧭 {a} → {b}: {n} clicks',
+    tagCls: 'Teachers and classes', clsTitle: 'Class mode', clsText: 'A teacher opens a class, picks a subject and starts a round. Students join with the class code, without accounts, and play the same round; results land in the teacher’s panel.',
+    clsCodeLabel: 'Class code', clsCodePh: 'e.g. K7M2QX', clsJoin: 'Join class', clsTeacherLink: 'Teacher panel',
+    branch_ingilizce: 'English', branch_edebiyat: 'Turkish literature',
+    branchText_ingilizce: 'Everyday concepts on English Wikipedia: family, weather, school, food, transport…', branchText_edebiyat: 'Writers, poets, works and literary periods on Turkish Wikipedia.',
+    tpTitle: 'Teacher panel', tpIntro: 'Open a class, pick its subject and start a round. Students join with the class code; they don’t need an account or an email address. The subject sets the pool the start and target come from; students are free to use any links in between.',
+    tpLogin: 'Sign in to open a class. Students don’t need accounts.',
+    tpNew: 'New class', tpName: 'Class name', tpNamePh: 'e.g. 9-A English', tpBranch: 'Subject', tpLimit: 'Clicks allowed', tpCreate: 'Open class',
+    tpMine: 'My classes', tpNone: 'You have no classes yet. Open one above.', tpClicks: '{n} clicks allowed',
+    tpCode: 'Class code', tpCodeHelp: 'Students type this code into “Join class” on the Games page, or open this link:', tpCopyLink: 'Copy link',
+    tpRound: 'Current round', tpNoRound: 'No round yet. Start one so students can play.', tpNewRound: 'Start a new round',
+    tpAuto: 'Random pair (from the subject list)', tpManual: 'Let me pick the pair', tpStartRound: 'Start round',
+    tpRoundStarted: 'New round started. Students see the new pair when they refresh.', tpRoundNote: 'Once a new round starts, results can no longer be sent for the previous one.',
+    tpResults: 'Results for this round', tpRefresh: 'Refresh', tpNoResults: 'Nobody has finished yet.', tpNick: 'Nickname', tpResult: 'Result', tpRoute: 'Route',
+    tpWon: 'Reached · {n} clicks', tpLost: 'Didn’t reach', tpDelete: 'Delete class', tpDeleteSure: 'Yes, delete it with all rounds and results',
+    tpDeleteNote: 'This can’t be undone.', tpErr: 'That didn’t work. Try again shortly.', tpLimitErr: 'You can open at most 50 classes.',
+    tpPairErr: 'One of these concepts wasn’t found on Wikipedia; pick another pair.', tpSame: 'Start and target must be different.', tpNameErr: 'Give the class a name of 2–60 characters.',
+    csJoinTitle: 'Join a class', csCodeErr: 'No class has this code. Check it with your teacher.', csNoRound: 'Your teacher hasn’t started a round yet. Refresh in a bit.',
+    csRefresh: 'Refresh', csNick: 'Your nickname', csNickHelp: 'You’ll appear on the class list under this name. It doesn’t have to be your real name.', csPlay: 'Play',
+    csIntro: '{b} · at most {n} clicks', csSent: 'Your result was sent to your teacher.', csSentRank: 'Result sent; you’re number {n} in the class.',
+    csSending: 'Sending your result…', csSendErr: 'Your result couldn’t be sent.', csRetrySend: 'Send again', csResend: 'Send with this name',
+    csRoundClosed: 'Your teacher started a new round in the meantime; this result couldn’t be saved.',
+    cancel: 'Cancel',
+    csDone: 'You’ve already played this round. You can play again when your teacher starts a new one.', csBoard: 'Class ranking', csBoardEmpty: 'Nobody has finished yet.'
   }
 };
 const EXAMPLES = {
@@ -230,6 +280,19 @@ const CURATED = [
   ['Bal arısı', 'Western honey bee'], ['İnternet', 'Internet'], ['Lale', 'Tulip'], ['Penguen', 'Penguin'], ['The Beatles', 'The Beatles'],
   ['Elektrik', 'Electricity'], ['İpek Yolu', 'Silk Road'], ['Futbol', 'Association football'], ['Wolfgang Amadeus Mozart', 'Wolfgang Amadeus Mozart'], ['Gökkuşağı', 'Rainbow']
 ].map(([tr, en]) => ({ tr, en }));
+// Sınıf modu branşları: başlangıç ve hedef bu listelerden seçilir. Branş, Wikipedia dilini de belirler.
+const BRANCHES = {
+  ingilizce: { lang: 'en', list: [
+    'Family', 'Breakfast', 'Weather', 'Association football', 'Dog', 'Cat', 'School', 'Teacher', 'Hospital', 'Airport',
+    'Train', 'Bicycle', 'Birthday', 'Christmas', 'Pizza', 'Coffee', 'Rain', 'Winter', 'Beach', 'Mountain',
+    'Library', 'Music', 'Guitar', 'Film', 'Television', 'Smartphone', 'Supermarket', 'Restaurant', 'Zoo', 'Sun'
+  ] },
+  edebiyat: { lang: 'tr', list: [
+    'Yunus Emre', 'Fuzûlî', 'Bâkî', 'Karacaoğlan', 'Âşık Veysel', 'Namık Kemal', 'Şinasi', 'Tevfik Fikret', 'Halit Ziya Uşaklıgil', 'Mehmet Âkif Ersoy',
+    'Ömer Seyfettin', 'Ziya Gökalp', 'Halide Edib Adıvar', 'Reşat Nuri Güntekin', 'Yahya Kemal Beyatlı', 'Nâzım Hikmet', 'Sabahattin Ali', 'Sait Faik Abasıyanık', 'Orhan Veli Kanık', 'Ahmet Hamdi Tanpınar',
+    'Cahit Sıtkı Tarancı', 'Yaşar Kemal', 'Oğuz Atay', 'Orhan Pamuk', 'Kürk Mantolu Madonna', 'İnce Memed', 'Kutadgu Bilig', 'Divan edebiyatı', 'İkinci Yeni', 'Peyami Safa'
+  ] }
+};
 const NS = new Set(['dosya','file','image','resim','kategori','category','vikipedi','wikipedia','şablon','template','yardım','help','portal','özel','special','kullanıcı','user','tartışma','talk','modül','module','taslak','draft','mediawiki','vikisözlük','wiktionary']);
 const MONTHS = /^(\d{1,2} (ocak|şubat|mart|nisan|mayıs|haziran|temmuz|ağustos|eylül|ekim|kasım|aralık)|(january|february|march|april|may|june|july|august|september|october|november|december) \d{1,2})$/i;
 
@@ -240,6 +303,9 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, String(v)); } catch (e) {} },
   del(k) { try { localStorage.removeItem(k); } catch (e) {} }
 };
+// Wikipedia dili normalde arayüz dilidir; sınıf modunda sınıfın branşı belirler (ör. İngilizce sınıfı, Türkçe arayüz).
+let wikiLang = null;
+const wl = () => wikiLang || lang;
 // Pulse state: while any fetch() is in flight, <body> gets .loading (a moving bar under the header, pulsing skeletons).
 let inFlight = 0;
 function busy(on) {
@@ -270,7 +336,7 @@ function sv(tag, attrs = {}, text) {
   return n;
 }
 const safeImg = s => (typeof s === 'string' && s.startsWith('https://')) ? s : null;
-const wikiUrl = (title, L = lang) => `https://${L}.wikipedia.org/wiki/${encodeURIComponent(title.replace(/ /g, '_'))}`;
+const wikiUrl = (title, L = wl()) => `https://${L}.wikipedia.org/wiki/${encodeURIComponent(title.replace(/ /g, '_'))}`;
 function clip(text, max) {
   if (!text) return '';
   const s = text.replace(/\s+/g, ' ').trim();
@@ -285,6 +351,21 @@ async function copyText(text, btn) {
   catch (e) { btn.textContent = t('copyFail'); }
   setTimeout(() => { btn.textContent = label; }, 1600);
 }
+// Wordle tarzı sonuç: rotayı açık etmeden yalnızca kareler.
+//   kazanınca: her ara tık 🟦, hedefe varış 🟩, kullanılmayan haklar ⬜   ·   kaybedince: 🟦…🟥
+const LAUNCH_DAY = '2026-12-01';
+const dayNumber = day => Math.round((Date.parse(day + 'T00:00:00Z') - Date.parse(LAUNCH_DAY + 'T00:00:00Z')) / 864e5) + 1;
+const fmtDay = day => new Date(day + 'T12:00:00Z').toLocaleDateString(lang, { day: 'numeric', month: 'long', timeZone: 'UTC' });
+const resultGrid = (won, clicks, limit) => won
+  ? '🟦'.repeat(Math.max(0, clicks - 1)) + '🟩' + '⬜'.repeat(Math.max(0, limit - clicks))
+  : '🟦'.repeat(Math.max(0, limit - 1)) + '🟥';
+async function shareResultText(text, btn) {
+  // Telefonda sistemin paylaşım menüsü, masaüstünde panoya kopyalama
+  if (navigator.share && matchMedia('(hover: none)').matches) {
+    try { await navigator.share({ text }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  copyText(text, btn);
+}
 const isDisambig = p => !!(p && p.pageprops && 'disambiguation' in p.pageprops);
 
 /* ---------- Wikipedia API ---------- */
@@ -292,7 +373,7 @@ class ApiError extends Error { constructor(kind, msg) { super(msg || kind); this
 const cache = new Map();
 let agentOk = true; // drop the Api-User-Agent header if a browser or proxy rejects it
 
-async function api(params, { L = lang, fresh = false } = {}) {
+async function api(params, { L = wl(), fresh = false } = {}) {
   const url = new URL(`https://${L}.wikipedia.org/w/api.php`);
   for (const [k, v] of Object.entries({ format: 'json', formatversion: '2', origin: '*', ...params })) url.searchParams.set(k, v);
   const key = url.toString();
@@ -323,7 +404,7 @@ async function api(params, { L = lang, fresh = false } = {}) {
 }
 
 // Summaries for up to 20 titles in one request. Returns a lookup that follows normalisation and redirects.
-async function summaries(titles, L = lang) {
+async function summaries(titles, L = wl()) {
   const list = [...new Set(titles.filter(Boolean))].slice(0, 20);
   if (!list.length) return () => null;
   const j = await api({
@@ -343,7 +424,7 @@ async function summaries(titles, L = lang) {
 }
 
 // Links in the opening section, in the order they appear in the text.
-async function leadLinks(title, L = lang) {
+async function leadLinks(title, L = wl()) {
   const j = await api({ action: 'parse', page: title, prop: 'text', section: '0', redirects: '1', disableeditsection: '1' }, { L });
   const resolved = j.parse.title;
   const doc = new DOMParser().parseFromString(j.parse.text || '', 'text/html'); // parsed only, never inserted or executed
@@ -375,20 +456,20 @@ function badTitle(name) {
 }
 
 // Every article link on the page (for the challenge), alphabetical.
-async function allLinks(title, L = lang) {
+async function allLinks(title, L = wl()) {
   const j = await api({ action: 'parse', page: title, prop: 'links', redirects: '1' }, { L });
   const names = (j.parse.links || []).filter(x => x.ns === 0 && x.exists !== false).map(x => x.title);
   return [...new Set(names)].sort((a, b) => a.localeCompare(b, L));
 }
-async function randomTitles(n, L = lang) {
+async function randomTitles(n, L = wl()) {
   const j = await api({ action: 'query', list: 'random', rnnamespace: '0', rnlimit: String(n) }, { L, fresh: true });
   return (j.query.random || []).map(r => r.title);
 }
-async function prefixSearch(q, L = lang) {
+async function prefixSearch(q, L = wl()) {
   const j = await api({ action: 'query', list: 'prefixsearch', pssearch: q, pslimit: '7', psnamespace: '0' }, { L });
   return (j.query.prefixsearch || []).map(r => r.title);
 }
-async function fullSearch(q, L = lang) {
+async function fullSearch(q, L = wl()) {
   const j = await api({ action: 'query', list: 'search', srsearch: q, srlimit: '6', srnamespace: '0', srprop: '' }, { L });
   return (j.query.search || []).map(r => r.title);
 }
@@ -397,12 +478,12 @@ async function langLink(title, from, to) {
   const p = (j.query.pages || [])[0];
   return p && p.langlinks && p.langlinks[0] ? p.langlinks[0].title : null;
 }
-async function backlinks(title, L = lang, n = 30) {
+async function backlinks(title, L = wl(), n = 30) {
   const j = await api({ action: 'query', list: 'backlinks', bltitle: title, blnamespace: '0', bllimit: String(n), blfilterredir: 'nonredirects' }, { L });
   return (j.query.backlinks || []).map(b => b.title);
 }
 // Görünür (gizli olmayan) kategoriler, önek olmadan: "Kategori:Video oyunları" -> "Video oyunları"
-async function categories(title, L = lang) {
+async function categories(title, L = wl()) {
   const j = await api({ action: 'query', prop: 'categories', titles: title, redirects: '1', clshow: '!hidden', cllimit: '30' }, { L });
   const p = (j.query.pages || [])[0];
   return ((p && p.categories) || []).map(c => String(c.title).replace(/^[^:]+:/, ''));
@@ -495,13 +576,13 @@ function authMessage(e) {
   return t('authErr');
 }
 // Kayıtlı rotalar: PostgREST üzerinden, kullanıcının kendi anahtarıyla. RLS yalnızca kendi satırlarını gösterir.
-async function rest(path, { method = 'GET', body } = {}) {
+async function rest(path, { method = 'GET', body, prefer = 'return=minimal' } = {}) {
   const tok = await accessToken();
   if (!tok) throw new ApiError('noauth');
   busy(true);
   try {
     const headers = { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + tok };
-    if (body) { headers['Content-Type'] = 'application/json'; headers.Prefer = 'return=minimal'; }
+    if (body) { headers['Content-Type'] = 'application/json'; headers.Prefer = prefer; }
     const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, { method, headers, body: body ? JSON.stringify(body) : undefined });
     if (res.status === 401) { auth.save(null); throw new ApiError('noauth'); }
     if (!res.ok) {
@@ -510,7 +591,7 @@ async function rest(path, { method = 'GET', body } = {}) {
       const err = new ApiError('net', 'HTTP ' + res.status); err.code = String(d.message || '');
       throw err;
     }
-    return method === 'GET' ? res.json() : null;
+    return method === 'GET' || prefer === 'return=representation' ? res.json() : null;
   } catch (e) { throw e instanceof ApiError ? e : new ApiError('net'); }
   finally { busy(false); }
 }
@@ -686,10 +767,11 @@ function applyStatic() {
 function setMode(m) {
   S.mode = m;
   for (const id of ['#tabGame', '#tabExplore', '#acct']) $(id).removeAttribute('aria-current');
-  const on = m === 'explore' && S.hunt ? '#tabGame' : { game: '#tabGame', games: '#tabGame', explore: '#tabExplore', home: '#tabExplore', account: '#acct' }[m];
+  const on = m === 'explore' && S.hunt ? '#tabGame' : { game: '#tabGame', games: '#tabGame', classes: '#tabGame', explore: '#tabExplore', home: '#tabExplore', account: '#acct' }[m];
   if (on) $(on).setAttribute('aria-current', 'page');
   if (m === 'game') document.title = t('tabGame') + ' · ' + t('appName');
   if (m === 'games') document.title = t('tabGames') + ' · ' + t('appName');
+  if (m === 'classes') document.title = t('tpTitle') + ' · ' + t('appName');
   if (m === 'home') document.title = t('appName');
   if (m === 'account') document.title = t('account') + ' · ' + t('appName');
 }
@@ -713,8 +795,9 @@ function parts() {
   try { list = rest.join('/').split('|').filter(Boolean).map(decodeURIComponent); } catch (e) { list = []; }
   return { m, L, list };
 }
-const MODES = new Set(['', 'kesif', 'av', 'oyun', 'oyunlar', 'gunluk', 'hesap']);
+const MODES = new Set(['', 'kesif', 'av', 'oyun', 'oyunlar', 'gunluk', 'hesap', 'sinif']);
 function route() {
+  wikiLang = null;
   if (consumeAuthHash()) return;
   const { m, L, list } = parts();
   if (L && STR[L] && L !== lang) { setLang(L); if (m === 'kesif' || m === 'av') { S.roots = []; S.cur = null; S.hunt = null; } }
@@ -724,6 +807,7 @@ function route() {
   if (m === 'hesap') return showAccount();
   if (m === 'gunluk') return startDaily();
   if (m === 'oyunlar') return showGames();
+  if (m === 'sinif') { const code = location.hash.slice(1).split('/')[1]; return code ? openClass(code) : showTeacher(); }
   if (m === 'oyun') return openGame();
   // A bare topic in the hash (#Ramen, #Black_hole) boots straight into that topic.
   const raw = location.hash.slice(1);
@@ -764,6 +848,7 @@ async function switchLang(L) {
   const old = lang, cur = S.mode === 'explore' && S.cur ? S.cur.title : null;
   setLang(L);
   if (S.mode === 'games') { location.hash = '#oyunlar/' + L; return; }
+  if (S.mode === 'classes' || (S.mode === 'game' && S.game && S.game.cls) || location.hash.startsWith('#sinif')) { route(); return; }
   if (S.mode === 'game') { location.hash = S.game && S.game.daily ? '#gunluk/' + L : `#oyun/${L}/${(S.game && S.game.diff) || 'normal'}`; return; }
   if (S.mode === 'account') { showAccount(); return; }
   S.hunt = null;
@@ -1062,13 +1147,16 @@ function foundPanel() {
   const newBtn = el('button', { class: 'btn solid', type: 'button', text: t('huntNew') });
   newBtn.addEventListener('click', () => startHunt(newBtn));
   const save = saveButton('savePath', () => ({ lang: h.L, kind: 'hunt', path: chain, start_title: h.start, target_title: h.target }));
+  const shareBtn = el('button', { class: 'btn share', type: 'button', text: t('shareResult') });
+  shareBtn.addEventListener('click', () => shareResultText([t('shareTitleHunt'), t('shareHuntLine', { a: h.start, b: h.target, n: clicks }),
+    SITE_URL + `#av/${h.L}/${enc([h.start, h.target])}/${enc([h.start])}`].join('\n'), shareBtn));
   return el('div', { class: 'result found', role: 'status', tabindex: '-1' },
     el('h2', { text: t('found') }),
     el('p', { text: t('foundText', { a: h.start, b: h.target, n: clicks }) }),
     el('ol', { class: 'chain', 'aria-label': t('route') }, chain.map((x, i) => el('li', { class: i === 0 ? 'first' : i === clicks ? 'last' : '' }, el('span', { text: x })))),
     h.t0 ? el('p', { class: 'small', style: 'color:#fff', text: t('foundTime', { t: fmtTime(Date.now() - h.t0) }) }) : null,
     shortestBox({ start: h.start, target: h.target, clicks, won: true, L: h.L }),
-    el('div', { class: 'row' }, newBtn, save, copyBtn,
+    el('div', { class: 'row' }, newBtn, shareBtn, save, copyBtn,
       el('button', { class: 'btn', type: 'button', text: t('keepExploring'), onclick: stopHunt })));
 }
 
@@ -1268,11 +1356,12 @@ async function startGame(pair, opts = {}) {
   setMode('game');
   const tok = ++navTok;
   const daily = opts.daily || null;
-  const diff = daily ? 'normal' : (DIFFS[opts.diff] ? opts.diff : 'normal');
-  const limit = daily ? CLICK_LIMIT : DIFFS[diff].limit;
-  const G = S.game = { lang, daily, diff, limit, undos: daily ? 0 : DIFFS[diff].undo, start: null, target: null, path: [], left: limit, state: 'loading',
+  const cls = opts.cls || null;
+  const diff = daily || cls ? 'normal' : (DIFFS[opts.diff] ? opts.diff : 'normal');
+  const limit = daily ? CLICK_LIMIT : cls ? cls.limit : DIFFS[diff].limit;
+  const G = S.game = { lang: wl(), daily, cls, diff, limit, undos: daily || cls ? 0 : DIFFS[diff].undo, start: null, target: null, path: [], left: limit, state: 'loading',
     hintLevel: 0, hint: null, cats: null, links: [], lead: [], desc: new Map(), here: null, filter: '', shown: 150 };
-  if (!daily) store.set('kg_diff', diff);
+  if (!daily && !cls) store.set('kg_diff', diff);
   mount(el('section', { class: 'band' }, gameHead(), el('p', { class: 'muted', text: t(daily ? 'dailyLoading' : 'pairLoading') }), el('div', { class: 'sk', style: 'height:110px' })));
   maybeHelp(daily ? 'daily' : 'click');
   try {
@@ -1289,7 +1378,7 @@ async function startGame(pair, opts = {}) {
     if (tok !== navTok) return;
     if (!start || !target || start.title === target.title) throw new ApiError('pair');
     G.start = start; G.target = target; G.path = [start.title];
-    history.replaceState(null, '', daily ? '#gunluk/' + lang : `#oyun/${lang}/${diff}/${enc([start.title, target.title])}`);
+    history.replaceState(null, '', daily ? '#gunluk/' + lang : cls ? '#sinif/' + cls.code : `#oyun/${lang}/${diff}/${enc([start.title, target.title])}`);
     await enterPage(start.title, false, tok);
   } catch (e) {
     if (tok !== navTok) return;
@@ -1309,10 +1398,11 @@ async function enterPage(title, isClick, tok = navTok) {
     G.here = get(lead.title) || { title: lead.title };
     G.links = links; G.lead = lead.links.filter(x => links.includes(x)); G.filter = ''; G.shown = 150;
     if (isClick) { G.path.push(lead.title); G.left -= 1; }
-    const st = statsFor(G.diff);
+    const st = G.cls ? { record() {} } : statsFor(G.diff); // sınıf turları kişisel istatistiğe sayılmaz
     if (lead.title === G.target.title) { G.state = 'won'; st.record(true, G.path.length - 1); }
     else if (G.left <= 0) { G.state = 'lost'; st.record(false, G.limit); }
     else G.state = 'playing';
+    if (G.cls && (G.state === 'won' || G.state === 'lost')) saveClsRecord(G.cls.round.id, { state: G.state, path: G.path, hint: !!G.hint, nick: G.cls.nick });
     if (G.daily && (G.state === 'won' || G.state === 'lost')) store.set(dailyKey(G.daily.day), JSON.stringify({ state: G.state, path: G.path, hint: !!G.hint, rank: null }));
     renderGame();
     if (G.state === 'playing') leadDescriptions(G);
@@ -1338,6 +1428,7 @@ async function leadDescriptions(G) {
 }
 function gameHead() {
   const G = S.game;
+  if (G && G.cls) return classHead(G.cls);
   const daily = !!(G && G.daily);
   const diff = (G && G.diff) || 'normal';
   const limit = (G && G.limit) || CLICK_LIMIT;
@@ -1392,7 +1483,8 @@ function renderGame(errNode) {
       el('div', {}, el('div', { class: 'small', text: t('here') }), el('h2', { text: G.here.title }), el('p', { class: 'ext', text: clip(G.here.description || G.here.extract, 220) }))));
     if (!over) main.append(linksPanel(G, busy));
   } else main.append(el('div', { class: 'sk', style: 'height:160px' }));
-  const side = el('aside', { class: 'side' }, leftN, undoBox(G), targetCard(G), over ? null : hintBox(G), G.daily ? boardBox(G.daily.day, over) : null);
+  const side = el('aside', { class: 'side' }, leftN, undoBox(G), targetCard(G), over ? null : hintBox(G), G.daily ? boardBox(G.daily.day, over) : null,
+    G.cls && over ? classBoard(G.cls.code, G.cls.round.id) : null);
   top.append(el('div', { class: 'ggrid' }, main, side));
   mount(top);
 }
@@ -1504,7 +1596,7 @@ function hintBox(G) {
       b.disabled = true;
       try {
         if (lvl === 0) { G.cats = (await categories(G.target.title)).slice(0, 6); G.hint = G.hint || []; }
-        if (lvl === 1) G.hint = await backlinks(G.target.title, lang, 500);
+        if (lvl === 1) G.hint = await backlinks(G.target.title, G.lang, 500);
         G.hintLevel = lvl + 1;
         if (S.game === G) renderGame();
         if (S.game === G && G.state === 'playing') leadDescriptions(G);
@@ -1543,18 +1635,28 @@ function shortestBox({ start, target, clicks, won, L = lang, day = null }) {
   })();
   return box;
 }
+function gameShareText(G) {
+  const won = G.state === 'won', clicks = G.path.length - 1, limit = G.limit || CLICK_LIMIT;
+  const score = `${resultGrid(won, clicks, limit)} ${won ? clicks : 'X'}/${limit}${G.hint ? ' 💡' : ''}`;
+  if (G.daily) return [t('shareTitleDaily', { n: dayNumber(G.daily.day), d: fmtDay(G.daily.day) }), score, SITE_URL + '#gunluk/' + G.lang].join('\n');
+  return [t('shareTitleClick', { d: diffName(G.diff) }), score, SITE_URL + `#oyun/${G.lang}/${G.diff}/${enc([G.start.title, G.target.title])}`].join('\n');
+}
 function resultPanel(G) {
   const won = G.state === 'won';
   const clicks = G.path.length - 1;
-  const shareUrl = G.daily ? SITE_URL + '#gunluk/' + lang : location.href;
-  const shareBtn = el('button', { class: 'btn', type: 'button', text: t(G.daily ? 'shareDaily' : 'share') });
-  shareBtn.addEventListener('click', () => copyText(shareUrl, shareBtn));
+  const shareBtn = el('button', { class: 'btn share', type: 'button', text: t('shareResult') });
+  shareBtn.addEventListener('click', () => shareResultText(gameShareText(G), shareBtn));
   const head = [
     el('h2', { text: won ? t('win', { n: clicks }) : t('lose', { t: G.target.title }) }),
     el('p', { text: t('route') + ': ' + G.path.join(' → ') + (won ? '' : ' ✕ ' + G.target.title) }),
     G.hint ? el('p', { class: 'small', style: 'color:#fff', text: t('hintUsed') }) : null,
     shortestBox({ start: G.start.title, target: G.target.title, clicks, won, L: G.lang, day: G.daily ? G.daily.day : null })
   ];
+  if (G.cls) {
+    return el('div', { class: 'result' + (won ? '' : ' lost'), role: 'status' }, ...head,
+      classSubmitBox(G),
+      el('div', { class: 'row' }, el('a', { class: 'btn solid', href: '#oyunlar/' + lang, text: t('tabGames') })));
+  }
   if (G.daily) {
     return el('div', { class: 'result' + (won ? '' : ' lost'), role: 'status' }, ...head,
       won ? submitForm(G) : null,
@@ -1601,7 +1703,300 @@ function showGames() {
     el('div', { class: 'games' },
       card('hunt', t('tagHunt'), t('huntName'), t('gHuntText'), t('gHuntMeta'), [el('div', { class: 'row' }, huntBtn)], 'hunt'),
       card('daily', t('tagDaily'), t('modeDaily'), t('gDailyText'), t('gDailyMeta', { n: CLICK_LIMIT }), [el('div', { class: 'row' }, el('a', { class: 'btn red', href: '#gunluk/' + lang, text: t('playDaily') }))], 'daily'),
-      card('click', t('tagClick'), t('tabGame'), t('gClickText'), t('gClickMeta'), [diffs, stat, el('div', { class: 'row' }, playClick)], 'click'))));
+      card('click', t('tagClick'), t('tabGame'), t('gClickText'), t('gClickMeta'), [diffs, stat, el('div', { class: 'row' }, playClick)], 'click'),
+      el('article', { class: 'gcard cls' },
+        el('div', {}, el('span', { class: 'badge', text: t('tagCls') }), el('h2', { text: t('clsTitle') }), el('p', { text: t('clsText') })),
+        el('div', { class: 'clsactions' }, joinForm(), el('a', { class: 'btn', href: '#sinif', text: t('clsTeacherLink') }))))));
+}
+
+/* ---------- Sınıf modu ---------- */
+const CODE_RE = /^[A-HJKMNP-Z2-9]{6}$/;
+const normCode = c => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+const clsKey = id => 'kg_cls_' + id;
+function clsRecord(id) { try { return JSON.parse(store.get(clsKey(id), 'null')); } catch (e) { return null; } }
+function saveClsRecord(id, patch) { store.set(clsKey(id), JSON.stringify({ ...(clsRecord(id) || {}), ...patch })); }
+const classLink = code => SITE_URL + '#sinif/' + code;
+
+function classHead(c) {
+  return el('div', { class: 'ghead' },
+    el('div', {},
+      el('a', { class: 'back', href: '#oyunlar/' + lang, text: '← ' + t('tabGames') }),
+      el('div', { class: 'row titlerow' }, el('h1', { text: c ? c.name : t('csJoinTitle') }),
+        c ? el('span', { class: 'badge diff normal', text: t('branch_' + c.branch) }) : null,
+        c ? el('button', { class: 'btn help', type: 'button', 'aria-label': t('howTo'), title: t('howTo'), text: '?', onclick: () => showHelp('click') }) : null),
+      c ? el('p', { text: t('csIntro', { b: t('branch_' + c.branch), n: c.limit }) }) : null));
+}
+function joinForm(prefill = '') {
+  const input = el('input', { type: 'text', id: 'clsCode', maxlength: '8', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', placeholder: t('clsCodePh'), value: prefill, 'aria-label': t('clsCodeLabel') });
+  const form = el('form', { class: 'joinform' }, el('label', { for: 'clsCode', text: t('clsCodeLabel') }),
+    el('div', { class: 'row' }, input, el('button', { class: 'btn blue', type: 'submit', text: t('clsJoin') })));
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const code = normCode(input.value);
+    if (!CODE_RE.test(code)) { input.focus(); input.setAttribute('aria-invalid', 'true'); return; }
+    location.hash = '#sinif/' + code;
+  });
+  return form;
+}
+// Öğrenci: #sinif/KOD
+async function openClass(rawCode) {
+  setMode('game');
+  const tok = ++navTok;
+  S.hunt = null; S.game = null;
+  const code = normCode(rawCode);
+  mount(el('section', { class: 'band' }, classHead(null), el('p', { class: 'muted', text: t('loading') }), el('div', { class: 'sk', style: 'height:110px' })));
+  let info;
+  try { info = await fnCall('sinif?code=' + encodeURIComponent(code)); }
+  catch (e) {
+    if (tok !== navTok) return;
+    mount(el('section', { class: 'band' }, classHead(null),
+      el('div', { class: 'msg', role: 'alert' }, el('p', { text: e.code === 'class_not_found' ? t('csCodeErr') : t('netErr') }), joinForm(code))));
+    return;
+  }
+  if (tok !== navTok) return;
+  const c = { code, name: String(info.name), branch: info.branch, L: info.lang === 'en' ? 'en' : 'tr', limit: Number(info.click_limit) || 6, round: info.round };
+  if (!c.round) {
+    mount(el('section', { class: 'band' }, classHead(c), el('div', { class: 'msg' }, el('p', { text: t('csNoRound') }),
+      el('button', { class: 'btn red', type: 'button', text: t('csRefresh'), onclick: () => openClass(code) }))));
+    return;
+  }
+  wikiLang = c.L;
+  const rec = clsRecord(c.round.id);
+  if (rec && (rec.state === 'won' || rec.state === 'lost') && Array.isArray(rec.path)) return showClassDone(c, rec);
+  // takma ad
+  const input = el('input', { type: 'text', id: 'clsNick', maxlength: '24', autocomplete: 'nickname', value: store.get('kg_nick', ''), 'aria-describedby': 'clsNickHelp' });
+  const msg = el('p', { class: 'subnote', 'aria-live': 'polite' });
+  const form = el('form', { class: 'authform authcard nickcard' },
+    el('div', { class: 'pairline' }, el('span', { class: 'small', text: t('start') }), el('b', { text: c.round.start_title }), el('span', { class: 'arrow', 'aria-hidden': 'true', text: '→' }),
+      el('span', { class: 'small', text: t('target') }), el('b', { text: c.round.target_title })),
+    el('div', { class: 'field' }, el('label', { for: 'clsNick', text: t('csNick') }), input),
+    el('p', { class: 'small', id: 'clsNickHelp', text: t('csNickHelp') }),
+    el('button', { class: 'btn red', type: 'submit', text: t('csPlay') }), msg);
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const nick = input.value.trim().replace(/\s+/g, ' ');
+    if (!/^[A-Za-z0-9çğıöşüÇĞİÖŞÜ _.-]{2,24}$/.test(nick)) { msg.textContent = t('errNick'); input.focus(); return; }
+    store.set('kg_nick', nick);
+    startGame([c.round.start_title, c.round.target_title], { cls: { ...c, nick } });
+  });
+  mount(el('section', { class: 'band' }, classHead(c), form));
+  input.focus();
+}
+function showClassDone(c, rec) {
+  const G = S.game = { lang: c.L, cls: { ...c, nick: rec.nick || store.get('kg_nick', '') }, diff: 'normal', limit: c.limit, start: { title: c.round.start_title }, target: { title: c.round.target_title },
+    path: rec.path.map(String), left: 0, state: rec.state, hint: rec.hint ? [] : null, hintLevel: 0, links: [], lead: [], desc: new Map(), here: null };
+  mount(el('section', { class: 'band' }, classHead(G.cls), routeStrip(G),
+    el('p', { class: 'badge', text: t('csDone') }), resultPanel(G), classBoard(c.code, c.round.id)));
+}
+// Sonucu gönder: otomatik; takma ad alınmışsa yeni ad sorar.
+function classSubmitBox(G) {
+  const box = el('div', { class: 'subform' });
+  const msg = el('p', { class: 'subnote', 'aria-live': 'polite' });
+  box.append(msg);
+  const id = G.cls.round.id;
+  const done = r => box.replaceChildren(el('p', { class: 'subnote', text: r && r.rank ? t('csSentRank', { n: r.rank }) : t('csSent') }));
+  const askNick = text => {
+    const input = el('input', { type: 'text', id: 'clsNick2', maxlength: '24', autocomplete: 'nickname', 'aria-label': t('csNick'), value: '' });
+    const f = el('form', { class: 'row' }, input, el('button', { class: 'btn solid', type: 'submit', text: t('csResend') }));
+    f.addEventListener('submit', e => {
+      e.preventDefault();
+      const nick = input.value.trim().replace(/\s+/g, ' ');
+      if (!/^[A-Za-z0-9çğıöşüÇĞİÖŞÜ _.-]{2,24}$/.test(nick)) { msg.textContent = t('errNick'); return; }
+      box.replaceChildren(msg); send(nick);
+    });
+    msg.textContent = text;
+    box.append(f);
+    input.focus();
+  };
+  const send = async nick => {
+    if (G.sending) return;
+    G.sending = true; msg.textContent = t('csSending');
+    try {
+      const r = await fnCall('sinif-skor', { code: G.cls.code, round_id: id, nickname: nick, path: G.path, used_hint: !!G.hint });
+      saveClsRecord(id, { sent: true, rank: r.rank, nick });
+      G.cls.nick = nick; store.set('kg_nick', nick);
+      done(r);
+      document.querySelectorAll('.board').forEach(b => b.dispatchEvent(new Event('refresh')));
+    } catch (err) {
+      if (err.code === 'nickname_taken') askNick(t('errNickTaken'));
+      else if (err.code === 'bad_nickname') askNick(t('errNick'));
+      else if (err.code === 'round_closed') msg.textContent = t('csRoundClosed');
+      else if (err.code === 'invalid_step') msg.textContent = t('errStep', { n: err.data && err.data.step });
+      else { msg.textContent = t('csSendErr'); box.append(el('button', { class: 'btn', type: 'button', text: t('csRetrySend'), onclick: e => { e.target.remove(); send(nick); } })); }
+    } finally { G.sending = false; }
+  };
+  const rec = clsRecord(id) || {};
+  if (rec.sent) done(rec);
+  else send(G.cls.nick || rec.nick || store.get('kg_nick', ''));
+  return box;
+}
+function classBoard(code, roundId) {
+  const list = el('ol', { class: 'boardlist' });
+  const note = el('p', { class: 'small', text: t('loading') });
+  const box = el('section', { class: 'board', 'aria-label': t('csBoard') }, el('h3', { text: t('csBoard') }), note, list);
+  const fill = async () => {
+    try {
+      const rows = await fnCall(`sinif-skorlar?code=${encodeURIComponent(code)}&round=${encodeURIComponent(roundId)}`);
+      note.textContent = rows.length ? '' : t('csBoardEmpty'); note.hidden = !note.textContent;
+      let rank = 0;
+      list.replaceChildren(...rows.map(r => el('li', { class: r.won ? '' : 'lostrow' },
+        el('span', { class: 'rk', text: r.won ? String(++rank) : '✕' }),
+        el('span', { class: 'nk' }, el('b', { text: String(r.nickname) }), Array.isArray(r.path) ? el('span', { class: 'rt', text: r.path.map(String).join(' → ') }) : null),
+        el('span', { class: 'ck', text: (r.won ? t('clicksN', { n: Number(r.clicks) }) : t('tpLost')) + (r.used_hint ? ' · ' + t('hintTag') : '') }))));
+    } catch (e) { note.hidden = false; note.textContent = t('boardErr'); }
+  };
+  box.addEventListener('refresh', fill);
+  fill();
+  return box;
+}
+
+// Öğretmen: #sinif
+function showTeacher() {
+  setMode('classes');
+  const tok = ++navTok;
+  S.hunt = null; S.game = null;
+  const head = [el('a', { class: 'back', href: '#oyunlar/' + lang, text: '← ' + t('tabGames') }), el('h1', { text: t('tpTitle') }), el('p', { class: 'gintro', text: t('tpIntro') })];
+  if (!auth.user) {
+    mount(el('section', { class: 'band' }, ...head, el('div', { class: 'msg' }, el('p', { text: t('tpLogin') }),
+      el('div', { class: 'row' }, el('a', { class: 'btn red', href: '#hesap', text: t('signIn') })))));
+    return;
+  }
+  const list = el('div', { class: 'classes' }, el('div', { class: 'sk', style: 'height:140px' }));
+  const fill = async () => {
+    try {
+      const rows = await rest('kg_classes?select=id,name,code,branch,lang,click_limit,created_at&order=created_at.desc');
+      if (tok !== navTok) return;
+      list.replaceChildren(...(rows.length ? rows.map(c => classCard(c, fill)) : [el('p', { class: 'muted', text: t('tpNone') })]));
+    } catch (e) {
+      if (tok !== navTok) return;
+      if (e.kind === 'noauth') { S.flash = t('sessionGone'); location.hash = '#hesap'; return; }
+      list.replaceChildren(el('p', { class: 'muted', text: t('tpErr') }));
+    }
+  };
+  mount(el('section', { class: 'band' }, ...head, newClassForm(fill), el('h2', { class: 'tphead', text: t('tpMine') }), list));
+  fill();
+}
+function newClassForm(onDone) {
+  const name = el('input', { id: 'tpName', type: 'text', maxlength: '60', required: true, placeholder: t('tpNamePh') });
+  const branches = el('fieldset', { class: 'diffs' }, el('legend', { text: t('tpBranch') }), Object.keys(BRANCHES).map((b, i) =>
+    el('label', { class: 'diffopt', for: 'br-' + b }, el('input', { type: 'radio', name: 'branch', id: 'br-' + b, value: b, checked: i === 0 }),
+      el('span', {}, el('b', { text: t('branch_' + b) }), el('span', { class: 'small', text: t('branchText_' + b) })))));
+  const limit = el('select', { id: 'tpLimit' }, [4, 5, 6, 8].map(n => el('option', { value: String(n), selected: n === 6, text: String(n) })));
+  const msg = el('p', { class: 'subnote', 'aria-live': 'polite' });
+  const btn = el('button', { class: 'btn red', type: 'submit', text: t('tpCreate') });
+  const form = el('form', { class: 'authform authcard newclass', novalidate: true }, el('h2', { text: t('tpNew') }),
+    el('div', { class: 'field' }, el('label', { for: 'tpName', text: t('tpName') }), name), branches,
+    el('div', { class: 'field small-field' }, el('label', { for: 'tpLimit', text: t('tpLimit') }), limit), btn, msg);
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const n = name.value.trim().replace(/\s+/g, ' ');
+    if (n.length < 2 || n.length > 60) { msg.textContent = t('tpNameErr'); name.focus(); return; }
+    const branch = form.querySelector('input[name=branch]:checked').value;
+    btn.disabled = true; msg.textContent = t('saving');
+    try {
+      await rest('kg_classes', { method: 'POST', body: { name: n, branch, click_limit: Number(limit.value) }, prefer: 'return=representation' });
+      name.value = ''; msg.textContent = '';
+      onDone();
+    } catch (err) { msg.textContent = /kg_classes_limit/.test(err.code || '') ? t('tpLimitErr') : err.kind === 'noauth' ? t('sessionGone') : t('tpErr'); }
+    btn.disabled = false;
+  });
+  return form;
+}
+// Branş listesinden geçerli bir çift: rastgele ya da öğretmenin seçtiği
+async function branchPair(c, a, b) {
+  const L = c.lang, list = BRANCHES[c.branch].list;
+  const tries = a && b ? [[a, b]] : Array.from({ length: 6 }, () => { const i = Math.floor(Math.random() * list.length); let j = Math.floor(Math.random() * (list.length - 1)); if (j >= i) j += 1; return [list[i], list[j]]; });
+  for (const [x, y] of tries) {
+    if (x === y) throw new ApiError('same');
+    const get = await summaries([x, y], L);
+    const px = get(x), py = get(y);
+    if (px && py && !isDisambig(px) && !isDisambig(py) && px.title !== py.title) return [px.title, py.title];
+  }
+  throw new ApiError('pair');
+}
+function classCard(c, refresh) {
+  const branch = BRANCHES[c.branch] ? c.branch : 'ingilizce';
+  const link = classLink(c.code);
+  const copyBtn = el('button', { class: 'btn', type: 'button', text: t('tpCopyLink') });
+  copyBtn.addEventListener('click', () => copyText(link, copyBtn));
+  const roundBox = el('div', { class: 'roundbox' }, el('div', { class: 'sk', style: 'height:40px' }));
+  const results = el('div', { class: 'results' });
+  let round = null;
+  const loadScores = async () => {
+    if (!round) { results.replaceChildren(); return; }
+    results.replaceChildren(el('div', { class: 'sk', style: 'height:60px' }));
+    try {
+      const rows = await rest(`kg_class_scores?select=nickname,clicks,won,used_hint,path,created_at&round_id=eq.${round.id}&order=won.desc,clicks.asc,created_at.asc`);
+      const refreshBtn = el('button', { class: 'btn', type: 'button', text: t('tpRefresh'), onclick: loadScores });
+      let rank = 0;
+      results.replaceChildren(el('div', { class: 'row', style: 'justify-content:space-between' }, el('h4', { text: t('tpResults') + ' (' + rows.length + ')' }), refreshBtn),
+        rows.length ? el('div', { class: 'tablewrap' }, el('table', { class: 'restable' },
+          el('thead', {}, el('tr', {}, ['#', t('tpNick'), t('tpResult'), t('tpRoute')].map(h => el('th', { scope: 'col', text: h })))),
+          el('tbody', {}, rows.map(r => el('tr', { class: r.won ? '' : 'lostrow' },
+            el('td', { text: r.won ? String(++rank) : '–' }),
+            el('td', { text: String(r.nickname) }),
+            el('td', { text: (r.won ? t('tpWon', { n: Number(r.clicks) }) : t('tpLost')) + (r.used_hint ? ' · ' + t('hintTag') : '') }),
+            el('td', { class: 'rt', text: (Array.isArray(r.path) ? r.path : []).map(String).join(' → ') }))))))
+          : el('p', { class: 'muted', text: t('tpNoResults') }));
+    } catch (e) { results.replaceChildren(el('p', { class: 'muted', text: t('tpErr') })); }
+  };
+  const loadRound = async () => {
+    try {
+      const rows = await rest(`kg_class_rounds?select=id,start_title,target_title,created_at&class_id=eq.${c.id}&order=created_at.desc,id.desc&limit=1`);
+      round = rows[0] || null;
+      roundBox.replaceChildren(el('h4', { text: t('tpRound') }), round
+        ? el('p', { class: 'pairline' }, el('b', { text: round.start_title }), el('span', { class: 'arrow', 'aria-hidden': 'true', text: '→' }), el('b', { text: round.target_title }))
+        : el('p', { class: 'muted', text: t('tpNoRound') }));
+      loadScores();
+    } catch (e) { roundBox.replaceChildren(el('p', { class: 'muted', text: t('tpErr') })); }
+  };
+  // yeni tur
+  const opts = BRANCHES[branch].list.map(x => el('option', { value: x, text: x }));
+  const selA = el('select', { 'aria-label': t('start') }, opts.map(o => o.cloneNode(true)));
+  const selB = el('select', { 'aria-label': t('target') }, opts.map(o => o.cloneNode(true)));
+  selB.selectedIndex = 1;
+  const manualRow = el('div', { class: 'row manualrow', hidden: true }, el('span', { class: 'small', text: t('start') }), selA, el('span', { class: 'small', text: t('target') }), selB);
+  const rid = 'm-' + c.id;
+  const modeAuto = el('input', { type: 'radio', name: rid, id: rid + 'a', value: 'auto', checked: true });
+  const modeMan = el('input', { type: 'radio', name: rid, id: rid + 'm', value: 'manual' });
+  for (const r of [modeAuto, modeMan]) r.addEventListener('change', () => { manualRow.hidden = !modeMan.checked; });
+  const rmsg = el('p', { class: 'subnote', 'aria-live': 'polite' });
+  const startBtn = el('button', { class: 'btn red', type: 'button', text: t('tpStartRound') });
+  startBtn.addEventListener('click', async () => {
+    startBtn.disabled = true; rmsg.textContent = t('loading');
+    try {
+      const [a, b] = await branchPair(c, ...(modeMan.checked ? [selA.value, selB.value] : []));
+      await rest('kg_class_rounds', { method: 'POST', body: { class_id: c.id, start_title: a, target_title: b } });
+      rmsg.textContent = t('tpRoundStarted');
+      await loadRound();
+    } catch (e) { rmsg.textContent = e.kind === 'same' ? t('tpSame') : e.kind === 'pair' ? t('tpPairErr') : e.kind === 'noauth' ? t('sessionGone') : t('tpErr'); }
+    startBtn.disabled = false;
+  });
+  const newRound = el('details', { class: 'newround' }, el('summary', { text: t('tpNewRound') }),
+    el('div', { class: 'diffs' },
+      el('label', { class: 'diffopt', for: rid + 'a' }, modeAuto, el('span', {}, el('b', { text: t('tpAuto') }))),
+      el('label', { class: 'diffopt', for: rid + 'm' }, modeMan, el('span', {}, el('b', { text: t('tpManual') })))),
+    manualRow, el('p', { class: 'small', text: t('tpRoundNote') }), startBtn, rmsg);
+  // sil (iki adımlı)
+  const delBox = el('div', { class: 'row delbox' });
+  const delBtn = el('button', { class: 'btn', type: 'button', text: t('tpDelete') });
+  delBtn.addEventListener('click', () => {
+    const sure = el('button', { class: 'btn red', type: 'button', text: t('tpDeleteSure') });
+    sure.addEventListener('click', async () => {
+      sure.disabled = true;
+      try { await rest('kg_classes?id=eq.' + encodeURIComponent(c.id), { method: 'DELETE' }); refresh(); }
+      catch (e) { sure.disabled = false; sure.textContent = t('tpErr'); }
+    });
+    delBox.replaceChildren(sure, el('button', { class: 'btn', type: 'button', text: t('cancel'), onclick: () => delBox.replaceChildren(delBtn) }), el('span', { class: 'small', text: t('tpDeleteNote') }));
+  });
+  delBox.append(delBtn);
+  const card = el('article', { class: 'clscard' },
+    el('div', { class: 'clshead' }, el('h3', { text: c.name }), el('span', { class: 'badge diff normal', text: t('branch_' + branch) }), el('span', { class: 'small', text: t('tpClicks', { n: c.click_limit }) })),
+    el('div', { class: 'codebox' }, el('span', { class: 'small', text: t('tpCode') }), el('b', { class: 'code', text: c.code }),
+      el('p', { class: 'small', text: t('tpCodeHelp') }), el('div', { class: 'row' }, el('code', { class: 'linktext', text: link }), copyBtn)),
+    roundBox, newRound, results, delBox);
+  loadRound();
+  return card;
 }
 
 /* ---------- Nasıl oynanır? ---------- */
